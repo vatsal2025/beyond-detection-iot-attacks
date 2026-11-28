@@ -1,0 +1,18 @@
+[   52s] sim_temp4_pairwise                         unified 0.868  separate 0.818  p=3.75e-18
+[   98s] intel_temp4_raw_pairwise                   unified 0.686  separate 0.674  p=0.27
+[  186s] intel_dht_raw_joint_independent            unified 0.639  separate 0.626  p=0.0118
+[  271s] intel_dht_raw_joint_single                 unified 0.629  separate 0.631  p=0.631
+[  362s] intel_dht_dht11_joint_independent          unified 0.555  separate 0.519  p=0.125
+[  439s] intel_dht_dht11_joint_single               unified 0.517  separate 0.526  p=0.95
+[  448s] intel_dht_raw_pairwise_independent         unified 0.606  separate nan  p=nan
+[  457s] resolution_raw                             unified 0.613  separate nan  p=nan
+[  466s] resolution_ds18b20                         unified 0.678  separate nan  p=nan
+[  474s] resolution_dht11_dec                       unified 0.532  separate nan  p=nan
+[  482s] resolution_dht11                           unified 0.514  separate nan  p=nan
+[  489s] size_x0.5_dht11                            unified 0.478  separate nan  p=nan
+[  496s] size_x1.0_dht11                            unified 0.514  separate nan  p=nan
+[  504s] size_x2.0_dht11                            unified 0.540  separate nan  p=nan
+[  513s] size_x3.0_dht11                            unified 0.538  separate nan  p=nan
+transfer: 0.465
+device tier: {'raw': {'temp': {'stuck_f1': 0.9872146118721461, 'false_alarm': 0.0017646688094787924, 'recall': 1.0}, 'hum': {'stuck_f1': 0.9632695292291774, 'false_alarm': 0.003938977116418657, 'recall': 0.9914802981895634}}, 'dht11': {'temp': {'stuck_f1': 0.0, 'false_alarm': 0.0, 'recall': 0.0}, 'hum': {'stuck_f1': 0.0062827225130890054, 'false_alarm': 0.0008128048018006752, 'recall': 0.003194888178913738}}}
+done in 535s -> eval/results/REPORT.md

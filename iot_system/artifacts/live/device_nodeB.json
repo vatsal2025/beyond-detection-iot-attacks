@@ -1,0 +1,12 @@
+{
+ "board": "ESP32-PICO-D4 (node B)",
+ "samples": 34,
+ "selfcheck_us": [
+  177,
+  178
+ ],
+ "heap_free_min": 180548,
+ "heap_free_max": 180548,
+ "sample_interval_s_mean": 2.999749790538441,
+ "sample_interval_s_std": 0.009859204759822484
+}

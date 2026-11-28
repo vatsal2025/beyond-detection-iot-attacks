@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "features": [
+  "res_mean",
+  "res_std",
+  "res_min",
+  "res_max",
+  "res_slope",
+  "raw_std",
+  "longest_run",
+  "frac_flat",
+  "nb_corr",
+  "mean_abs_step"
+ ],
+ "classes": [
+  "normal",
+  "stuck",
+  "replay",
+  "spoof",
+  "drift"
+ ],
+ "win": 60,
+ "stride": 30,
+ "trained_on_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "test_scores": {
+  "acc": 0.9710341093665403,
+  "macro_f1": 0.877318006886337,
+  "per_class": {
+   "normal": 0.9893160726818997,
+   "stuck": 0.9724770642201835,
+   "replay": 0.7334754797441365,
+   "spoof": 0.7758284600389863,
+   "drift": 0.9154929577464789
+  },
+  "det_recall": 0.9370485036119711,
+  "false_alarm": 0.011839850443994392
+ }
+}

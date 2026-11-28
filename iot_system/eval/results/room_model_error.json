@@ -1,0 +1,14 @@
+{
+ "pairwise": {
+  "episodes_x_streams": 76,
+  "mean_abs_error_C": 1.859,
+  "median_abs_error_C": 1.735,
+  "error_std_C": 1.926
+ },
+ "joint": {
+  "episodes_x_streams": 76,
+  "mean_abs_error_C": 0.266,
+  "median_abs_error_C": 0.184,
+  "error_std_C": 0.421
+ }
+}

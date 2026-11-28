@@ -1,0 +1,29 @@
+{
+ "profile": "final",
+ "rooms": 38,
+ "decisions": 36276,
+ "attack_decisions_python": 4623,
+ "same_decision": 0.9999448671297828,
+ "mismatches": 2,
+ "max_abs_feature_diff": 3.717251075840977e-06,
+ "max_rel_feature_diff": 6.385756773408697e-08,
+ "max_gate_prob_diff": 0.09556539566955566,
+ "gate_threshold": 0.66,
+ "mismatch_detail": [
+  {
+   "room": 16,
+   "python": 0,
+   "c": 3,
+   "p_python": 0.656571090221405,
+   "p_c": 0.6666387
+  },
+  {
+   "room": 25,
+   "python": 2,
+   "c": 3,
+   "p_python": 0.8468227386474609,
+   "p_c": 0.8408965
+  }
+ ],
+ "note": "C = firmware edge_features.h + edge_model.h compiled with gcc on the laptop (double features and commissioning, 32-bit float readings on both sides); Python = edge35.Commission + XGBoost"
+}

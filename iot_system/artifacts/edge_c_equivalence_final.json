@@ -1,0 +1,12 @@
+{
+ "inputs": 5000,
+ "same_class": 1.0,
+ "max_gate_prob_diff": 1.834068298345315e-06,
+ "attack_share": 0.7676,
+ "gate_trees": 400,
+ "clf_trees": 1600,
+ "nodes": 13704,
+ "header_kb": 782.0,
+ "profile": "final",
+ "gate_threshold": 0.66
+}

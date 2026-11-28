@@ -1,0 +1,103 @@
+Gateway IP addresses on this laptop: 10.244.34.104, 172.21.192.1  -> MQTT_HOST in firmware config.h
+D:\SNU SEM 7\IoT Presentation\iot_system\broker.py:15: DeprecationWarning: Loading plugins from EntryPoints is deprecated and will be removed in a future version. Use `plugins` section of config instead.
+  b = Broker(CFG)
+[broker] MQTT on 0.0.0.0:1883
+commissioning takes 6 min once all 4 streams arrive
+[cloud] dashboard on http://127.0.0.1:5000  (lab mode on)
+ * Serving Flask app 'cloud_dashboard'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+[lab] room commissioned; first attack in 70 samples
+[bridge] reading Arduino on COM12 @ 115200
+[edge] restored commissioning from <sqlite3.Connection object at 0x000001F89F119C60>; model v1_room
+[bridge] HELLO,arduino_pir,1.0
+[bridge] Arduino self-check benchmark: {'mcu': 'ATmega328P @16 MHz', 'features_us': 4251.5, 'tree_us': 4.94, 'free_sram_bytes': 1440, 'stream_state_bytes': 384, 'measured': 1795771367.1305065}
+[bridge] minute 29929522: occupied=1 events=1
+127.0.0.1 - - [27/Nov/2026 14:53:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929523: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:54:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929524: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:55:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929525: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:56:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 14:56:14 spoof on stream 0 for 60 samples (mag 3.0)
+[edge] t=598590530 sensor 3: SPOOF (p=0.51)
+[bridge] minute 29929526: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:57:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929527: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:58:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598590570 sensor 2: SPOOF (p=1.00)
+[bridge] minute 29929528: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:59:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929529: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:00:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929530: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:01:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598590630 sensor 0: SPOOF (p=0.68)
+[lab] 15:01:44 drift on stream 3 for 90 samples (mag 10.0)
+[bridge] minute 29929531: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:02:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598590650 sensor 3: SPOOF (p=0.84)
+[bridge] minute 29929532: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:03:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929533: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:04:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929534: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:05:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598590720 sensor 3: DRIFT (p=0.96)
+[bridge] minute 29929535: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:06:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929536: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:07:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929537: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:08:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598590770 sensor 3: SPOOF (p=0.99)
+[lab] 15:08:44 stuck on stream 0 for 60 samples (mag 0.0)
+[bridge] minute 29929538: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:09:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929539: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:10:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598590820 sensor 0: STUCK (p=0.58)
+[bridge] minute 29929540: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:11:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929541: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:12:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929542: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:13:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598590880 sensor 0: SPOOF (p=0.61)
+[bridge] minute 29929543: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:14:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 15:14:14 replay on stream 3 for 60 samples (mag 0.0)
+[bridge] minute 29929544: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:15:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929545: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:16:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929546: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:17:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929547: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:18:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929548: occupied=0 events=0
+127.0.0.1 - - [27/Nov/2026 15:19:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 15:19:44 spoof on stream 1 for 60 samples (mag -3.0)
+[bridge] minute 29929549: occupied=0 events=0
+127.0.0.1 - - [27/Nov/2026 15:20:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598591010 sensor 2: SPOOF (p=1.00)
+[bridge] minute 29929550: occupied=0 events=0
+127.0.0.1 - - [27/Nov/2026 15:21:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929551: occupied=0 events=0
+127.0.0.1 - - [27/Nov/2026 15:22:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929552: occupied=0 events=0
+127.0.0.1 - - [27/Nov/2026 15:23:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598591080 sensor 1: SPOOF (p=1.00)
+[bridge] minute 29929553: occupied=0 events=0
+127.0.0.1 - - [27/Nov/2026 15:24:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929554: occupied=1 events=1
+127.0.0.1 - - [27/Nov/2026 15:25:11] "GET /api/state HTTP/1.1" 200 -
+[lab] schedule complete
+[edge] t=598591120 sensor 0: SPOOF (p=0.71)
+[bridge] minute 29929555: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 15:26:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598591130 sensor 3: SPOOF (p=0.61)
+[bridge] minute 29929556: occupied=1 events=0

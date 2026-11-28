@@ -1,0 +1,653 @@
+D:\SNU SEM 7\IoT Presentation\iot_system\broker.py:15: DeprecationWarning: Loading plugins from EntryPoints is deprecated and will be removed in a future version. Use `plugins` section of config instead.
+  b = Broker(CFG)
+[broker] MQTT on 0.0.0.0:1883
+[cloud] dashboard on http://127.0.0.1:5000  (lab mode on)
+ * Serving Flask app 'cloud_dashboard'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+[lab] waiting for the edge to finish commissioning ...
+[bridge] reading Arduino on COM11 @ 115200
+127.0.0.1 - - [27/Nov/2026 13:02:04] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:05] "GET /api/state HTTP/1.1" 200 -
+[edge] gw1 up, model v1_dht11_dec, commissioning for 120 min
+127.0.0.1 - - [27/Nov/2026 13:02:06] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:07] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:08] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:09] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:12] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:17] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:18] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:20] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:21] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:23] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:25] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:26] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:28] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:29] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:30] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:31] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:32] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:34] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:35] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:36] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:38] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:39] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:49] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:50] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:53] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:54] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:55] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:56] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:57] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:58] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:02:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:00] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929412: occupied=0 events=0
+127.0.0.1 - - [27/Nov/2026 13:03:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:02] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:03] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:04] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:05] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:06] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:07] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:08] "GET /api/state HTTP/1.1" 200 -
+[bridge] serial error: ClearCommError failed (PermissionError(13, 'Access is denied.', None, 5)); retrying in 3 s
+127.0.0.1 - - [27/Nov/2026 13:03:09] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+127.0.0.1 - - [27/Nov/2026 13:03:12] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:14] "GET /api/state HTTP/1.1" 200 -
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+127.0.0.1 - - [27/Nov/2026 13:03:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:03:17] "GET /api/state HTTP/1.1" 200 -
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+127.0.0.1 - - [27/Nov/2026 13:03:18] "GET /api/state HTTP/1.1" 200 -
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+127.0.0.1 - - [27/Nov/2026 13:04:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+[bridge] serial error: could not open port 'COM11': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2); retrying in 3 s
+127.0.0.1 - - [27/Nov/2026 13:05:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:06:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:07:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:15] "GET /api/state HTTP/1[bridge] minute 29929418: occupied=1 events=0
+[bridge] minute 29929419: occupied=1 events=0
+[bridge] minute 29929420: occupied=1 events=0
+[bridge] minute 29929421: occupied=1 events=0
+[bridge] minute 29929422: occupied=1 events=0
+[bridge] minute 29929423: occupied=1 events=0
+[bridge] minute 29929424: occupied=1 events=0
+[bridge] minute 29929425: occupied=1 events=0
+[bridge] minute 29929426: occupied=1 events=0
+[bridge] minute 29929427: occupied=1 events=0
+[bridge] minute 29929428: occupied=1 events=0
+[bridge] minute 29929429: occupied=1 events=0
+[bridge] minute 29929430: occupied=1 events=0
+[bridge] minute 29929431: occupied=1 events=0
+[bridge] minute 29929432: occupied=1 events=0
+[bridge] minute 29929433: occupied=1 events=0
+[bridge] minute 29929434: occupied=1 events=0
+[bridge] minute 29929435: occupied=1 events=0
+[bridge] minute 29929436: occupied=1 events=0
+[bridge] minute 29929437: occupied=1 events=0
+[bridge] minute 29929438: occupied=1 events=1
+[bridge] minute 29929439: occupied=1 events=0
+[bridge] minute 29929440: occupied=1 events=0
+[bridge] minute 29929441: occupied=1 events=1
+[bridge] minute 29929442: occupied=1 events=0
+[bridge] minute 29929443: occupied=0 events=0
+[bridge] minute 29929444: occupied=0 events=0
+[bridge] minute 29929445: occupied=0 events=0
+[bridge] minute 29929446: occupied=0 events=0
+[bridge] minute 29929447: occupied=0 events=0
+[bridge] minute 29929448: occupied=0 events=0
+[bridge] minute 29929449: occupied=0 events=0
+[bridge] minute 29929450: occupied=0 events=0
+[bridge] minute 29929451: occupied=0 events=0
+[bridge] minute 29929452: occupied=0 events=0
+[bridge] minute 29929453: occupied=0 events=0
+[bridge] minute 29929454: occupied=0 events=0
+[bridge] minute 29929455: occupied=0 events=0
+[bridge] minute 29929456: occupied=0 events=0
+[bridge] minute 29929457: occupied=0 events=0
+[bridge] minute 29929458: occupied=0 events=0
+[bridge] minute 29929459: occupied=0 events=0
+[bridge] minute 29929460: occupied=1 events=1
+[bridge] minute 29929461: occupied=1 events=0
+13:08:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:49] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:50] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:53] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:54] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:55] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:56] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:57] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:58] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:08:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:00] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:02] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:03] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:04] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:05] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:06] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:07] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:08] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:09] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:12] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:09:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:10:11] "GET /api/state HTTP/1.1" 200 -
+[edge] commissioning done at t=598588406, residual std [0.251 0.216 0.001 0.43 ]  WARNING sensors [2]
+[lab] room commissioned; first attack in 30 samples
+127.0.0.1 - - [27/Nov/2026 13:11:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 13:11:49 spoof on stream 0 for 60 samples (mag 3.0)
+127.0.0.1 - - [27/Nov/2026 13:12:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:13:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598588470 sensor 0: DRIFT (p=1.00)
+127.0.0.1 - - [27/Nov/2026 13:14:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:15:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:16:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:17:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 13:17:49 drift on stream 3 for 90 samples (mag 10.0)
+[edge] t=598588560 sensor 0: DRIFT (p=0.91)
+127.0.0.1 - - [27/Nov/2026 13:18:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:19:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:20:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:21:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598588620 sensor 3: DRIFT (p=1.00)
+127.0.0.1 - - [27/Nov/2026 13:22:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:23:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:24:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:25:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 13:25:19 stuck on stream 1 for 60 samples (mag 0.0)
+127.0.0.1 - - [27/Nov/2026 13:26:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:27:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:28:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:29:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:30:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:31:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 13:31:19 replay on stream 2 for 60 samples (mag 0.0)
+127.0.0.1 - - [27/Nov/2026 13:32:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:33:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:34:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:35:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:36:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:37:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 13:37:19 spoof on stream 1 for 60 samples (mag -3.0)
+127.0.0.1 - - [27/Nov/2026 13:38:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:39:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:40:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:41:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:42:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:43:11] "GET /api/state HTTP/1.1" 200 -
+[lab] schedule complete
+127.0.0.1 - - [27/Nov/2026 13:44:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:45:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:46:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:47:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:48:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:49:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:50:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:51:12] "GET /api/state HTTP/1.1" 200 -
+Gateway IP addresses on this laptop: 10.244.34.104, 172.21.192.1  -> MQTT_HOST in firmware config.h
+D:\SNU SEM 7\IoT Presentation\iot_system\broker.py:15: DeprecationWarning: Loading plugins from EntryPoints is deprecated and will be removed in a future version. Use `plugins` section of config instead.
+  b = Broker(CFG)
+commissioning takes 6 min once all 4 streams arrive
+[broker] MQTT on 0.0.0.0:1883
+[cloud] restored 76 stored messages from D:\SNU SEM 7\IoT Presentation\iot_system\artifacts\live\cloud.db
+[cloud] dashboard on http://127.0.0.1:5000  (lab mode on)
+ * Serving Flask app 'cloud_dashboard'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+[bridge] reading Arduino on COM12 @ 115200
+[lab] room commissioned; first attack in 70 samples
+[edge] restored commissioning from <sqlite3.Connection object at 0x0000021BAE7DA2F0>; model v1_dht11_dec
+[bridge] HELLO,arduino_pir,1.0
+[bridge] Arduino self-check benchmark: {'mcu': 'ATmega328P @16 MHz', 'features_us': 4251.5, 'tree_us': 4.94, 'free_sram_bytes': 1440, 'stream_state_bytes': 384, 'measured': 1795767750.3670433}
+[bridge] minute 29929462: occupied=1 events=1
+127.0.0.1 - - [27/Nov/2026 13:53:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929463: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 13:54:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929464: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 13:55:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598589310 sensor 0: DRIFT (p=0.98)
+[lab] 13:55:57 stuck on stream 1 for 60 samples (mag 0.0)
+[bridge] minute 29929465: occupied=1 events=1
+127.0.0.1 - - [27/Nov/2026 13:56:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929466: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 13:57:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:38] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:39] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:49] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:50] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:53] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:54] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:55] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:57] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:58] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:57:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:00] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929467: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 13:58:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:02] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:03] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:04] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:05] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:06] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:07] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:08] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:09] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:12] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:17] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:18] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:19] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:20] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:21] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:23] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:25] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:26] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:28] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:29] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:30] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:31] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:32] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:34] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:35] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:36] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:38] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:39] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:49] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:50] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:53] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:54] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 13:58:55] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929468: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 13:59:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929469: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:00:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929470: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:01:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 14:01:57 replay on stream 2 for 60 samples (mag 0.0)
+[bridge] minute 29929471: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:02:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929472: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:03:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929473: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:04:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:23] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:25] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:26] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:28] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:30] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:31] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:32] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:34] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:35] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:36] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:38] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:39] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:49] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:50] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:53] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:54] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:55] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:56] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:57] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:58] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:04:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:00] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929474: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:05:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:02] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:03] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:04] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:05] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:06] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:07] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:08] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:09] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:12] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:17] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:18] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:19] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:20] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:21] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:23] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:25] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:26] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:28] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:49] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:50] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:53] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:54] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:55] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:56] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:57] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:58] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:05:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:00] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929475: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:06:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:02] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:03] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:04] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:05] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:06] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:07] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:08] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:09] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:12] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:17] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:18] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:19] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:20] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:21] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:23] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:25] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:26] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:28] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:29] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:30] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:31] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:32] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:34] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:35] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:36] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:38] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:39] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:06:47] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929476: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:07:11] "GET /api/state HTTP/1.1" 200 -
+[lab] 14:07:57 spoof on stream 1 for 60 samples (mag -3.0)
+[bridge] minute 29929477: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:08:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:17] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:18] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:19] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:20] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:21] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:23] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:25] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:26] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:28] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:29] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:30] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:31] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:32] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:34] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:35] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:36] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:38] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:39] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:48] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:50] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:52] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:53] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:54] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:55] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:56] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:57] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:58] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:08:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:00] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929478: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:09:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:02] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:03] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:04] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:05] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:06] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:07] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:08] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:09] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:11] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:12] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:13] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:14] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:15] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:16] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:17] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:18] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:19] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:20] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:21] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:23] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:25] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:26] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:28] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:29] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:30] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:31] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:32] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:34] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:35] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:36] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:38] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:39] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:46] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:47] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [27/Nov/2026 14:09:48] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929479: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:10:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598589610 sensor 1: STUCK (p=0.81)
+[bridge] minute 29929480: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:11:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598589640 sensor 0: DRIFT (p=0.94)
+[edge] t=598589640 sensor 1: SPOOF (p=0.68)
+[bridge] minute 29929481: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:12:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929482: occupied=1 events=1
+127.0.0.1 - - [27/Nov/2026 14:13:11] "GET /api/state HTTP/1.1" 200 -
+[edge] t=598589670 sensor 1: STUCK (p=0.58)
+[lab] schedule complete
+[bridge] minute 29929483: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:14:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929484: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:15:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929485: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:16:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929486: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:17:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929487: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:18:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929488: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:19:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929489: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:20:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929490: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:21:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929491: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:22:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929492: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:23:11] "GET /api/state HTTP/1.1" 200 -
+[bridge] minute 29929493: occupied=1 events=0
+127.0.0.1 - - [27/Nov/2026 14:24:11] "GET /api/state HTTP/1.1" 200 -

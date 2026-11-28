@@ -1,0 +1,1083 @@
+{
+ "configs": [
+  {
+   "n_estimators": 100,
+   "max_depth": 4,
+   "learning_rate": 0.1,
+   "subsample": 0.9,
+   "min_child_weight": 1
+  },
+  {
+   "n_estimators": 50,
+   "max_depth": 6,
+   "learning_rate": 0.1,
+   "subsample": 0.8,
+   "min_child_weight": 1
+  },
+  {
+   "n_estimators": 400,
+   "max_depth": 2,
+   "learning_rate": 0.2,
+   "subsample": 0.8,
+   "min_child_weight": 1
+  },
+  {
+   "n_estimators": 200,
+   "max_depth": 6,
+   "learning_rate": 0.2,
+   "subsample": 1.0,
+   "min_child_weight": 5
+  },
+  {
+   "n_estimators": 400,
+   "max_depth": 4,
+   "learning_rate": 0.05,
+   "subsample": 1.0,
+   "min_child_weight": 1
+  },
+  {
+   "n_estimators": 200,
+   "max_depth": 3,
+   "learning_rate": 0.05,
+   "subsample": 1.0,
+   "min_child_weight": 5
+  },
+  {
+   "n_estimators": 200,
+   "max_depth": 3,
+   "learning_rate": 0.2,
+   "subsample": 1.0,
+   "min_child_weight": 1
+  },
+  {
+   "n_estimators": 100,
+   "max_depth": 2,
+   "learning_rate": 0.05,
+   "subsample": 1.0,
+   "min_child_weight": 5
+  }
+ ],
+ "protocol": "All offline experiments for the report. Results -> eval/results/experiments.json and eval/results/REPORT.md\n\n    python eval/run_experiments.py            # everything (about 30-60 min on a laptop)\n    python eval/run_experiments.py --quick    # 3 tuning configs, fewer conditions (smoke test)\n\nProtocol\n  * Episodes: commission the room model on the first 2 days (clean), inject attacks afterwards,\n    windows of 60 min every 30 min, boundary windows dropped (pilot rule).\n  * Splits: leave-groups-out 5-fold CV. A group is one simulated room (seed) or one Intel mote group,\n    so a test room is never seen in training (= deploying in a new room).\n  * Equal tuning (RQ2 fairness): unified and separate get the SAME random-search budget over the SAME\n    grid, tuned only on the training folds (inner group split), selected by macro F1.\n",
+ "sim_temp4_pairwise": {
+  "unified": {
+   "acc": 0.9487687167429774,
+   "macro_f1": 0.868121224782028,
+   "per_class": [
+    0.9773684417680167,
+    0.9769850402761795,
+    0.6939313984168866,
+    0.7531512605042017,
+    0.939169982944855
+   ],
+   "det_recall": 0.9044495151169424,
+   "det_precision": 0.9296394019349165,
+   "false_alarm": 0.018963337547408345,
+   "params": [
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 100,
+     "max_depth": 4,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 535.7201171875
+  },
+  "separate": {
+   "acc": 0.9366415047642619,
+   "macro_f1": 0.8180506248529577,
+   "per_class": [
+    0.9783590589529084,
+    0.9556592765460911,
+    0.569060773480663,
+    0.683,
+    0.9041740152851264
+   ],
+   "det_recall": 0.9001711351968055,
+   "det_precision": 0.9401251117068812,
+   "false_alarm": 0.01588179519595449,
+   "params": [
+    {
+     "n_estimators": 200,
+     "max_depth": 3,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 3,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 3,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 894.627734375
+  },
+  "threshold": {
+   "det_recall": 0.31061038220193954,
+   "det_precision": 0.8868078175895765,
+   "false_alarm": 0.010982932996207333
+  },
+  "mcnemar_p": 3.754567456171696e-18,
+  "n_test": 16162,
+  "class_counts": [
+   12656,
+   858,
+   868,
+   897,
+   883
+  ]
+ },
+ "intel_temp4_raw_pairwise": {
+  "unified": {
+   "acc": 0.8740157480314961,
+   "macro_f1": 0.6858235893904027,
+   "per_class": [
+    0.9317330479321153,
+    0.9780509218612818,
+    0.5038961038961038,
+    0.33053221288515405,
+    0.6849056603773584
+   ],
+   "det_recall": 0.7135549872122762,
+   "det_precision": 0.8072916666666666,
+   "false_alarm": 0.05181266531818889,
+   "params": [
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 1927.1958984375
+  },
+  "separate": {
+   "acc": 0.8766404199475065,
+   "macro_f1": 0.674292682738232,
+   "per_class": [
+    0.9329194427619625,
+    0.9762532981530343,
+    0.4821192052980132,
+    0.2898550724637681,
+    0.6903163950143816
+   ],
+   "det_recall": 0.6828644501278772,
+   "det_precision": 0.8338538413491567,
+   "false_alarm": 0.04138789481873347,
+   "params": [
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 2,
+     "learning_rate": 0.2,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 892.5087890625
+  },
+  "threshold": {
+   "det_recall": 0.059846547314578,
+   "det_precision": 0.4624505928853755,
+   "false_alarm": 0.021160728177999067
+  },
+  "mcnemar_p": 0.26970789328574596,
+  "n_test": 8382,
+  "class_counts": [
+   6427,
+   562,
+   400,
+   432,
+   561
+  ]
+ },
+ "intel_dht_raw_joint_independent": {
+  "unified": {
+   "acc": 0.8594492488415336,
+   "macro_f1": 0.6385241292317092,
+   "per_class": [
+    0.924983667755483,
+    0.9732229795520935,
+    0.43661971830985913,
+    0.1739463601532567,
+    0.683847920387854
+   ],
+   "det_recall": 0.6571871768355739,
+   "det_precision": 0.7880948690125562,
+   "false_alarm": 0.05228533180340409,
+   "params": [
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    }
+   ],
+   "model_kb": 2016.5994140625
+  },
+  "separate": {
+   "acc": 0.8625483309229361,
+   "macro_f1": 0.6262240333790012,
+   "per_class": [
+    0.9257357407100657,
+    0.9647869982762867,
+    0.40875912408759124,
+    0.14864864864864866,
+    0.6831896551724138
+   ],
+   "det_recall": 0.6071613236814891,
+   "det_precision": 0.8250483049358862,
+   "false_alarm": 0.0380952380952381,
+   "params": [
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 2,
+     "learning_rate": 0.2,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    }
+   ],
+   "model_kb": 1412.3712890625
+  },
+  "threshold": {
+   "det_recall": 0.030506721820062047,
+   "det_precision": 0.4283121597096189,
+   "false_alarm": 0.012048192771084338
+  },
+  "mcnemar_p": 0.011779923881081055,
+  "n_test": 33881,
+  "class_counts": [
+   26145,
+   2020,
+   1993,
+   1784,
+   1939
+  ]
+ },
+ "intel_dht_raw_joint_single": {
+  "unified": {
+   "acc": 0.9733935742971888,
+   "macro_f1": 0.6289680448686482,
+   "per_class": [
+    0.9870533402382186,
+    0.956989247311828,
+    0.4191829484902309,
+    0.2987249544626594,
+    0.4828897338403042
+   ],
+   "det_recall": 0.48942598187311176,
+   "det_precision": 0.7431192660550459,
+   "false_alarm": 0.00648673693965018,
+   "params": [
+    {
+     "n_estimators": 100,
+     "max_depth": 4,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 100,
+     "max_depth": 4,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 2,
+     "learning_rate": 0.2,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 908.935546875
+  },
+  "separate": {
+   "acc": 0.9736724676483712,
+   "macro_f1": 0.6313544271612023,
+   "per_class": [
+    0.9871153293068737,
+    0.9525547445255474,
+    0.4014732965009208,
+    0.2867647058823529,
+    0.5288640595903166
+   ],
+   "det_recall": 0.4818731117824773,
+   "det_precision": 0.7523584905660378,
+   "false_alarm": 0.006081315880922043,
+   "params": [
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 1241.5662109375
+  },
+  "threshold": {
+   "det_recall": 0.04984894259818731,
+   "det_precision": 0.14732142857142858,
+   "false_alarm": 0.011062203173867717
+  },
+  "mcnemar_p": 0.6314395816467895,
+  "n_test": 35856,
+  "class_counts": [
+   34532,
+   273,
+   339,
+   387,
+   325
+  ]
+ },
+ "intel_dht_dht11_joint_independent": {
+  "unified": {
+   "acc": 0.8392314276438122,
+   "macro_f1": 0.5550781639923564,
+   "per_class": [
+    0.9173806832683122,
+    0.24203821656050956,
+    0.3935860058309038,
+    0.25225933202357564,
+    0.970126582278481
+   ],
+   "det_recall": 0.5413650465356774,
+   "det_precision": 0.8097447795823666,
+   "false_alarm": 0.03763625932300631,
+   "params": [
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    }
+   ],
+   "model_kb": 2015.1880859375
+  },
+  "separate": {
+   "acc": 0.8411203919600956,
+   "macro_f1": 0.5193828340180333,
+   "per_class": [
+    0.9184946236559139,
+    0.19467061435973354,
+    0.36879432624113473,
+    0.164967562557924,
+    0.94998704327546
+   ],
+   "det_recall": 0.4791882109617373,
+   "det_precision": 0.8771888310459063,
+   "false_alarm": 0.01985083189902467,
+   "params": [
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 3,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 2,
+     "learning_rate": 0.2,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 2,
+     "learning_rate": 0.2,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 1268.580859375
+  },
+  "threshold": {
+   "det_recall": 0.04330403309203723,
+   "det_precision": 0.5385852090032154,
+   "false_alarm": 0.010977242302543508
+  },
+  "mcnemar_p": 0.12473076387639812,
+  "n_test": 33881,
+  "class_counts": [
+   26145,
+   2020,
+   1993,
+   1784,
+   1939
+  ]
+ },
+ "intel_dht_dht11_joint_single": {
+  "unified": {
+   "acc": 0.9724453369031683,
+   "macro_f1": 0.5165399219979709,
+   "per_class": [
+    0.9868426716407203,
+    0.052980132450331126,
+    0.3585951940850277,
+    0.19193857965451055,
+    0.9923430321592649
+   ],
+   "det_recall": 0.41540785498489424,
+   "det_precision": 0.7936507936507936,
+   "false_alarm": 0.0041410865284373915,
+   "params": [
+    {
+     "n_estimators": 50,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 100,
+     "max_depth": 4,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 3,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 100,
+     "max_depth": 4,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 1020.312890625
+  },
+  "separate": {
+   "acc": 0.9723895582329317,
+   "macro_f1": 0.5261357625963318,
+   "per_class": [
+    0.9867677028617354,
+    0.08253968253968254,
+    0.34766355140186916,
+    0.22138836772983114,
+    0.9923195084485407
+   ],
+   "det_recall": 0.4199395770392749,
+   "det_precision": 0.7830985915492957,
+   "false_alarm": 0.004459631646009499,
+   "params": [
+    {
+     "n_estimators": 100,
+     "max_depth": 4,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 4,
+     "learning_rate": 0.05,
+     "subsample": 1.0,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 2,
+     "learning_rate": 0.2,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    },
+    {
+     "n_estimators": 200,
+     "max_depth": 6,
+     "learning_rate": 0.2,
+     "subsample": 1.0,
+     "min_child_weight": 5
+    },
+    {
+     "n_estimators": 400,
+     "max_depth": 2,
+     "learning_rate": 0.2,
+     "subsample": 0.8,
+     "min_child_weight": 1
+    }
+   ],
+   "model_kb": 1216.7888671875
+  },
+  "threshold": {
+   "det_recall": 0.08383685800604229,
+   "det_precision": 0.20218579234972678,
+   "false_alarm": 0.012683887408780261
+  },
+  "mcnemar_p": 0.9503579475614238,
+  "n_test": 35856,
+  "class_counts": [
+   34532,
+   273,
+   339,
+   387,
+   325
+  ]
+ },
+ "intel_dht_raw_pairwise_independent": {
+  "unified": {
+   "acc": 0.8666509252973643,
+   "macro_f1": 0.6057810173778272,
+   "per_class": [
+    0.9270658595288455,
+    0.9764962442452144,
+    0.3822950819672131,
+    0.07304526748971193,
+    0.6700026336581512
+   ],
+   "det_recall": 0.5763960703205792,
+   "det_precision": 0.8604785796989579,
+   "false_alarm": 0.027653471026965002,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 709.975390625
+  },
+  "threshold": {
+   "det_recall": 0.04640641158221303,
+   "det_precision": 0.5635792778649922,
+   "false_alarm": 0.01063300822336967
+  }
+ },
+ "resolution_raw": {
+  "unified": {
+   "acc": 0.9729473449352968,
+   "macro_f1": 0.6132560748754103,
+   "per_class": [
+    0.9867755289788408,
+    0.9568345323741008,
+    0.39853747714808047,
+    0.2616822429906542,
+    0.4624505928853755
+   ],
+   "det_recall": 0.4622356495468278,
+   "det_precision": 0.7463414634146341,
+   "false_alarm": 0.006023398586818024,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 635.205078125
+  },
+  "threshold": {
+   "det_recall": 0.04984894259818731,
+   "det_precision": 0.14732142857142858,
+   "false_alarm": 0.011062203173867717
+  }
+ },
+ "resolution_ds18b20": {
+  "unified": {
+   "acc": 0.9775211958946899,
+   "macro_f1": 0.677937139835215,
+   "per_class": [
+    0.9891396596613875,
+    0.847457627118644,
+    0.38721804511278196,
+    0.28733459357277885,
+    0.8785357737104825
+   ],
+   "det_recall": 0.5430513595166163,
+   "det_precision": 0.8273878020713463,
+   "false_alarm": 0.00434379705780146,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 634.99453125
+  },
+  "threshold": {
+   "det_recall": 0.05060422960725076,
+   "det_precision": 0.14725274725274726,
+   "false_alarm": 0.011235955056179775
+  }
+ },
+ "resolution_dht11_dec": {
+  "unified": {
+   "acc": 0.972640562248996,
+   "macro_f1": 0.5324846815727352,
+   "per_class": [
+    0.9870457773250894,
+    0.16374269005847952,
+    0.33532934131736525,
+    0.2438095238095238,
+    0.9324960753532182
+   ],
+   "det_recall": 0.4161631419939577,
+   "det_precision": 0.8091042584434655,
+   "false_alarm": 0.003764624116761265,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 649.055078125
+  },
+  "threshold": {
+   "det_recall": 0.04607250755287009,
+   "det_precision": 0.13707865168539327,
+   "false_alarm": 0.011120120467971737
+  }
+ },
+ "resolution_dht11": {
+  "unified": {
+   "acc": 0.9724732262382865,
+   "macro_f1": 0.5138419017656911,
+   "per_class": [
+    0.9867592419917084,
+    0.04054054054054054,
+    0.373134328358209,
+    0.17794970986460348,
+    0.9908256880733946
+   ],
+   "det_recall": 0.4078549848942598,
+   "det_precision": 0.7952871870397643,
+   "false_alarm": 0.004025251940229352,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 621.431640625
+  },
+  "threshold": {
+   "det_recall": 0.08383685800604229,
+   "det_precision": 0.20218579234972678,
+   "false_alarm": 0.012683887408780261
+  }
+ },
+ "size_x0.5_dht11": {
+  "unified": {
+   "acc": 0.972305890227577,
+   "macro_f1": 0.47803734569683964,
+   "per_class": [
+    0.9862688105840409,
+    0.05263157894736842,
+    0.3228346456692913,
+    0.0345679012345679,
+    0.9938837920489296
+   ],
+   "det_recall": 0.34441087613293053,
+   "det_precision": 0.8336380255941499,
+   "false_alarm": 0.0026352368817328855,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 620.0251953125
+  },
+  "threshold": {
+   "det_recall": 0.08308157099697885,
+   "det_precision": 0.1981981981981982,
+   "false_alarm": 0.01288659793814433
+  }
+ },
+ "size_x1.0_dht11": {
+  "unified": {
+   "acc": 0.9724732262382865,
+   "macro_f1": 0.5138419017656911,
+   "per_class": [
+    0.9867592419917084,
+    0.04054054054054054,
+    0.373134328358209,
+    0.17794970986460348,
+    0.9908256880733946
+   ],
+   "det_recall": 0.4078549848942598,
+   "det_precision": 0.7952871870397643,
+   "false_alarm": 0.004025251940229352,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 621.431640625
+  },
+  "threshold": {
+   "det_recall": 0.08383685800604229,
+   "det_precision": 0.20218579234972678,
+   "false_alarm": 0.012683887408780261
+  }
+ },
+ "size_x2.0_dht11": {
+  "unified": {
+   "acc": 0.973756135653726,
+   "macro_f1": 0.5401321672815855,
+   "per_class": [
+    0.9880591438794132,
+    0.04713804713804714,
+    0.25390625,
+    0.42073170731707316,
+    0.9908256880733946
+   ],
+   "det_recall": 0.486404833836858,
+   "det_precision": 0.810062893081761,
+   "false_alarm": 0.004372755704853469,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 620.66171875
+  },
+  "threshold": {
+   "det_recall": 0.12235649546827794,
+   "det_precision": 0.2852112676056338,
+   "false_alarm": 0.01175721070311595
+  }
+ },
+ "size_x3.0_dht11": {
+  "unified": {
+   "acc": 0.9747322623828648,
+   "macro_f1": 0.5378046141863095,
+   "per_class": [
+    0.9890583888082127,
+    0.0472972972972973,
+    0.14799154334038056,
+    0.5108108108108108,
+    0.9938650306748467
+   ],
+   "det_recall": 0.5287009063444109,
+   "det_precision": 0.8363201911589009,
+   "false_alarm": 0.003967334646125333,
+   "params": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "model_kb": 620.0638671875
+  },
+  "threshold": {
+   "det_recall": 0.13972809667673716,
+   "det_precision": 0.3327338129496403,
+   "false_alarm": 0.01074365805629561
+  }
+ },
+ "transfer_sim_model_to_intel_temp4": {
+  "acc": 0.4828203292770222,
+  "macro_f1": 0.4652984878952487,
+  "per_class": [
+   0.5732891832229581,
+   0.9824868651488616,
+   0.29030470914127426,
+   0.1922760887428102,
+   0.288135593220339
+  ],
+  "det_recall": 0.9815856777493606,
+  "det_precision": 0.33379718211862935,
+  "false_alarm": 0.5959234479539443
+ },
+ "device_tier": {
+  "raw": {
+   "temp": {
+    "stuck_f1": 0.9872146118721461,
+    "false_alarm": 0.0017646688094787924,
+    "recall": 1.0
+   },
+   "hum": {
+    "stuck_f1": 0.9632695292291774,
+    "false_alarm": 0.003938977116418657,
+    "recall": 0.9914802981895634
+   }
+  },
+  "dht11": {
+   "temp": {
+    "stuck_f1": 0.0,
+    "false_alarm": 0.0,
+    "recall": 0.0
+   },
+   "hum": {
+    "stuck_f1": 0.0062827225130890054,
+    "false_alarm": 0.0008128048018006752,
+    "recall": 0.003194888178913738
+   }
+  }
+ },
+ "seconds": 534.8970308303833
+}

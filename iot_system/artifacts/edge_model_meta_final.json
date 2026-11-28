@@ -1,0 +1,46 @@
+{
+ "version": 3,
+ "profile": "final",
+ "source": "intel_dht_dht11_independent, all rooms",
+ "model": "ours_all_fa2",
+ "n_features": 35,
+ "classes": [
+  "normal",
+  "stuck",
+  "replay",
+  "spoof",
+  "drift"
+ ],
+ "win": 60,
+ "stride": 30,
+ "lags": 5,
+ "comm_samples": 2880,
+ "sample_period_s": 60,
+ "resolution": [
+  1.0,
+  1.0
+ ],
+ "kinds": [
+  "temp",
+  "temp",
+  "hum",
+  "hum"
+ ],
+ "gate_threshold": 0.66,
+ "params": {
+  "n_estimators": 400,
+  "max_depth": 2,
+  "learning_rate": 0.2,
+  "subsample": 0.8,
+  "min_child_weight": 1,
+  "thr": 0.66
+ },
+ "n_train_windows": 33881,
+ "class_counts": [
+  26145,
+  2020,
+  1993,
+  1784,
+  1939
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "profile": "room",
+ "mode": "joint",
+ "n_features": 14,
+ "features": [
+  "res_mean",
+  "res_std",
+  "res_min",
+  "res_max",
+  "res_slope",
+  "raw_std",
+  "longest_run",
+  "frac_flat",
+  "nb_corr",
+  "mean_abs_step",
+  "res_norm",
+  "iso_score",
+  "iso_margin",
+  "res_z"
+ ],
+ "classes": [
+  "normal",
+  "stuck",
+  "replay",
+  "spoof",
+  "drift"
+ ],
+ "win": 60,
+ "stride": 10,
+ "kinds": [
+  "temp",
+  "temp",
+  "hum",
+  "hum"
+ ],
+ "attack_size": {
+  "temp": 2.0,
+  "hum": 5.0
+ },
+ "trained_on": "this room's own clean readings (hardware runs 1+2) + synthetic attacks (3 s sampling)",
+ "noise_floor": [
+  0.1,
+  0.1,
+  1.0,
+  1.0
+ ],
+ "n_train_windows": 50939,
+ "held_out_scores": {
+  "acc": 0.8885222719773745,
+  "macro_f1": 0.6917428493741514,
+  "per_class": [
+   0.9432967860335985,
+   0.38467943380516234,
+   0.31436837029893927,
+   0.8955223880597015,
+   0.9208472686733556
+  ],
+  "det_recall": 0.770929635336415,
+  "det_precision": 0.6641592920353983,
+  "false_alarm": 0.07039510294936005
+ },
+ "per_stream_type_recall": {
+  "temp A": {
+   "stuck": 0.8382352941176471,
+   "replay": 0.39316239316239315,
+   "spoof": 0.7482517482517482,
+   "drift": 0.9696969696969697,
+   "detected": 0.8161616161616162
+  },
+  "temp B": {
+   "stuck": 0.3722627737226277,
+   "replay": 0.38636363636363635,
+   "spoof": 0.9256198347107438,
+   "drift": 0.9895833333333334,
+   "detected": 0.7366255144032922
+  },
+  "hum A": {
+   "stuck": 0.3018867924528302,
+   "replay": 0.3013698630136986,
+   "spoof": 1.0,
+   "drift": 1.0,
+   "detected": 0.7244444444444444
+  },
+  "hum B": {
+   "stuck": 0.2982456140350877,
+   "replay": 0.23404255319148937,
+   "spoof": 0.884393063583815,
+   "drift": 0.9777777777777777,
+   "detected": 0.8003875968992248
+  }
+ }
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "sensor": 0,
+  "type": "spoof",
+  "minutes": 60,
+  "magnitude": 3.0,
+  "delay": 150,
+  "sent": 1795765309.4444768
+ },
+ {
+  "sensor": 3,
+  "type": "drift",
+  "minutes": 90,
+  "magnitude": 10.0,
+  "delay": 150,
+  "sent": 1795765669.4452224
+ },
+ {
+  "sensor": 1,
+  "type": "stuck",
+  "minutes": 60,
+  "magnitude": 0.0,
+  "delay": 150,
+  "sent": 1795766119.445747
+ },
+ {
+  "sensor": 2,
+  "type": "replay",
+  "minutes": 60,
+  "magnitude": 0.0,
+  "delay": 150,
+  "sent": 1795766479.4471757
+ },
+ {
+  "sensor": 1,
+  "type": "spoof",
+  "minutes": 60,
+  "magnitude": -3.0,
+  "delay": 150,
+  "sent": 1795766839.4484112
+ }
+]

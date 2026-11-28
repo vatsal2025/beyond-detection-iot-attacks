@@ -1,0 +1,26 @@
+[
+ {
+  "sensor": 1,
+  "type": "stuck",
+  "minutes": 60,
+  "magnitude": 0.0,
+  "delay": 150,
+  "sent": 1795767957.4335082
+ },
+ {
+  "sensor": 2,
+  "type": "replay",
+  "minutes": 60,
+  "magnitude": 0.0,
+  "delay": 150,
+  "sent": 1795768317.4344025
+ },
+ {
+  "sensor": 1,
+  "type": "spoof",
+  "minutes": 60,
+  "magnitude": -3.0,
+  "delay": 150,
+  "sent": 1795768677.4356549
+ }
+]

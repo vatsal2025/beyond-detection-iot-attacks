@@ -1,0 +1,10 @@
+{
+ "fqbn": "esp32:esp32:pico32:PartitionScheme=huge_app",
+ "flash_bytes": 1258733,
+ "flash_pct": 40,
+ "flash_max": 3145728,
+ "ram_bytes": 107336,
+ "ram_pct": 32,
+ "ram_free_bytes": 220344,
+ "note": "static use reported by arduino-cli; Wi-Fi and MQTT allocate their buffers from the free RAM at run time"
+}

@@ -1,0 +1,21 @@
+{
+ "measured": "2026-11-27, 30 s sample during the hardware run, laptop i7 16 threads",
+ "edge_gateway": {
+  "cpu_pct_one_core": 4.9,
+  "rss_mb": 119.3,
+  "threads": 49
+ },
+ "cloud_dashboard": {
+  "cpu_pct_one_core": 0.2,
+  "rss_mb": 92.7
+ },
+ "broker_amqtt": {
+  "cpu_pct_one_core": 0.3,
+  "rss_mb": 84.1
+ },
+ "serial_bridge": {
+  "cpu_pct_one_core": 0.0,
+  "rss_mb": 79.2
+ },
+ "total_rss_mb": 375
+}

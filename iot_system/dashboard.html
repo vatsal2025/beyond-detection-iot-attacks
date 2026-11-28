@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT Attack Monitor</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c2230;--mute:#6b7280;--line:#e4e2dc;--ok:#1f8a4c;--warn:#c2410c;--acc:#2563eb;--chip:#eef2ff}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b1f29;--ink:#e6e8ee;--mute:#98a0b0;--line:#2b3140;--ok:#3ec27a;--warn:#fb8a4c;--acc:#7aa2ff;--chip:#232a3d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+h1{font-size:18px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+main{padding:16px 24px;display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
+@media(max-width:900px){.c8,.c6,.c4{grid-column:span 12}main{padding:16px}}
+.tiers{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.tier{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:10px}
+.tier b{display:block;font-size:15px}.arrow{align-self:center;color:var(--mute);font-size:20px}
+.big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.mute{color:var(--mute);font-size:12px}
+.sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.sensor{border:1px solid var(--line);border-radius:8px;padding:10px}
+.lab{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--chip)}
+.lab.normal{color:var(--ok)}.lab.attack{color:#fff;background:var(--warn)}.lab.nodata{color:var(--mute);border:1px dashed var(--mute);background:transparent}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.feed{max-height:300px;overflow:auto;font-size:13px}.feed div{padding:4px 0;border-bottom:1px solid var(--line)}
+select,input,button{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{background:var(--acc);color:#fff;border:0;cursor:pointer}button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+svg{display:block;width:100%;height:36px}
+</style>
+</head>
+<body>
+<header><h1>Room 1 · IoT sensor attack monitor</h1><span class="mute" id="hdr">connecting…</span></header>
+<main>
+  <section class="card c12">
+    <h2>Where the algorithm runs</h2>
+    <div class="tiers">
+      <div class="tier"><span class="mute">DEVICE · 4 sensor nodes</span><b>On-device self-check</b>
+        <span class="mute">decision tree, 9 nodes ≈ 81 B, own readings only → flags STUCK</span></div>
+      <div class="arrow">→</div>
+      <div class="tier"><span class="mute">EDGE · gateway gw1</span><b>Unified pipeline</b>
+        <span class="mute">neighbour residuals + XGBoost gate + 4-class classifier · <span id="inf">–</span> ms/step · model <span id="model">–</span></span></div>
+      <div class="arrow">→</div>
+      <div class="tier"><span class="mute">CLOUD · this page</span><b>Fleet view, scoring, OTA</b>
+        <span class="mute">receives alerts + summaries only</span></div>
+    </div>
+  </section>
+
+  <section class="card c4"><h2>Raw into edge</h2><div class="big" id="bin">–</div><div class="mute" id="min">–</div></section>
+  <section class="card c4"><h2>Edge → cloud uplink</h2><div class="big" id="bout">–</div><div class="mute" id="mout">–</div></section>
+  <section class="card c4"><h2>Uplink saved vs cloud-only</h2><div class="big" id="save">–</div><div class="mute">bytes not sent over the WAN</div></section>
+
+  <section class="card c12"><h2>Sensors</h2><div class="sensors" id="sensors"></div><div class="mute" id="health" style="margin-top:8px"></div></section>
+
+  <section class="card c6">
+    <h2>Live scoring (edge vs ground truth)</h2>
+    <div class="row"><div><div class="big" id="mf1">–</div><div class="mute">macro F1, all windows</div></div>
+      <div style="margin-left:24px"><div class="big" id="acc">–</div><div class="mute">accuracy</div></div>
+      <div style="margin-left:24px"><div class="big" id="delay">–</div><div class="mute">median detection delay</div></div>
+      <div style="margin-left:24px"><div class="big" id="fa">–</div><div class="mute">false alarms on fully clean windows</div></div></div>
+    <div class="mute" id="evs"></div>
+    <table id="cm"></table>
+  </section>
+
+  <section class="card c6">
+    <div id="labbox"><h2>Attack console (lab)</h2>
+    <div class="row">
+      <select id="as"><option value="0">Sensor 0</option><option value="1">Sensor 1</option><option value="2" selected>Sensor 2</option><option value="3">Sensor 3</option></select>
+      <select id="at"><option>stuck</option><option>replay</option><option selected>spoof</option><option>drift</option></select>
+      <input id="am" type="number" step="0.1" value="1.5" style="width:80px" title="magnitude °C">
+      <input id="al" type="number" value="180" style="width:80px" title="minutes">
+      <button onclick="attack()">Launch</button>
+    </div>
+    <div class="mute">magnitude (°C) · duration (sim minutes)</div></div>
+    <h2 style="margin-top:16px">OTA model update (cloud → edge)</h2>
+    <div class="row"><button class="sec" onclick="ota('lite')">Push lite model (30 trees)</button><button class="sec" onclick="ota('full')">Push full model</button><button class="sec" onclick="ota('rollback')">Roll back</button></div>
+    <div class="mute" id="otamsg"></div>
+    <h2 style="margin-top:16px">Alert feed</h2>
+    <div class="feed" id="feed"></div>
+  </section>
+  <section class="card c12"><h2>Edge &amp; device events</h2><div class="feed" id="events"></div></section>
+</main>
+<script>
+const C=["normal","stuck","replay","spoof","drift"];
+const kb=b=>b>1e6?(b/1e6).toFixed(2)+" MB":(b/1e3).toFixed(1)+" KB";
+const lc=l=>l==="normal"?"normal":l==="no_data"?"nodata":"attack";
+const day=t=>`day ${Math.floor(t/1440)} ${String(Math.floor(t%1440/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}`;
+function spark(v){if(!v||v.length<2)return"";const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
+ const p=v.map((y,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(34-(y-mn)/r*32).toFixed(1)}`).join(" ");
+ return `<svg viewBox="0 0 100 36" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" points="${p}"/></svg>`}
+async function tick(){
+ try{const s=await (await fetch("/api/state")).json();
+ const st=s.status||{};
+ document.getElementById("hdr").textContent=st.status==="commissioning"?`edge commissioning… ${Math.round((st.progress||0)*100)}%`:`${st.status||"–"} · sim ${day(s.t)}`;
+ document.getElementById("model").textContent=s.model;document.getElementById("inf").textContent=s.infer_ms??"–";
+ const L=s.link||{};if(L.bytes_in){document.getElementById("bin").textContent=kb(L.bytes_in);document.getElementById("min").textContent=`${L.msgs_in} readings · ${L.filled} lost packets filled`;
+  document.getElementById("bout").textContent=kb(L.bytes_out);document.getElementById("mout").textContent=`${L.msgs_out} msgs · ${L.alerts} alerts`;
+  document.getElementById("save").textContent=(100*(1-L.bytes_out/L.bytes_in)).toFixed(1)+"%";}
+ document.getElementById("sensors").innerHTML=(s.sensors||[]).map(x=>`<div class="sensor"><div class="row" style="justify-content:space-between;margin:0"><b>Sensor ${x.sid}</b><span class="lab ${lc(x.label)}">${x.label}</span></div>
+  <div class="big">${x.v==null?"–":x.v.toFixed(2)} °C</div><div style="color:var(--acc)">${spark(s.hist[x.sid])}</div><div class="mute">device self-check: ${x.device_sc?"<b style='color:var(--warn)'>STUCK</b>":"ok"}</div></div>`).join("");
+ const sc=s.score;if(sc){document.getElementById("mf1").textContent=sc.macro_f1.toFixed(3);document.getElementById("acc").textContent=(100*sc.acc).toFixed(1)+"%";
+  document.getElementById("delay").textContent=sc.delay_median_min!=null?sc.delay_median_min+" min":"–";document.getElementById("fa").textContent=(100*sc.false_alarm_clean).toFixed(1)+"%";
+  document.getElementById("evs").textContent=`${sc.n_windows} windows scored · ${sc.events_detected}/${sc.events} attack events detected, ${sc.events_typed_right} with correct type · ${(100*sc.false_alarm).toFixed(1)}% flagged among all normal-majority windows incl. attack edges · pilot-rule macro F1 ${sc.macro_f1_pilot_rule?.toFixed(3)??"–"}`;
+  document.getElementById("cm").innerHTML=`<tr><th>true \\ pred</th>${C.map(c=>`<th>${c}</th>`).join("")}<th>F1</th></tr>`+sc.cm.map((r,i)=>`<tr><td>${C[i]}</td>${r.map(v=>`<td>${v}</td>`).join("")}<td>${sc.per_class[i].toFixed(2)}</td></tr>`).join("");}
+ document.getElementById("feed").innerHTML=(s.alerts||[]).map(a=>`<div><span class="mute">${day(a.t)}</span> · sensor ${a.sid}: <span class="lab ${lc(a.label)}">${a.label}</span> <span class="mute">p=${a.p_attack} · ${a.infer_ms} ms${a.device_sc?" · device agrees: stuck":""}</span></div>`).join("");
+ $("labbox").style.display=s.lab?"":"none";
+ $("health").textContent=L.msgs_in?`link health: ${L.dup??0} duplicates · ${L.late??0} late · ${L.lost_seq??0} lost (seq gaps) · ${L.sensor_err??0} sensor errors · ${L.reboots??0} node reboots · ${L.gaps??0} long gaps · ${L.no_data_windows??0} no-data windows`+(s.edge_last_seen_s!=null?` · last edge message ${s.edge_last_seen_s}s ago`:""):"";
+ if(s.ota)$("otamsg").textContent=`edge: OTA ${s.ota.ota} — ${s.ota.msg}`;
+ $("events").innerHTML=(s.events||[]).map(e=>`<div><span class="mute">${e.wall}</span> · ${e.event}${e.sid!=null?" · sensor "+e.sid:""}${e.fw?" · fw "+e.fw:""}${e.from!=null?` · ${e.from}→${e.to}`:""}</div>`).join("")||'<span class="mute">none</span>';
+ }catch(e){document.getElementById("hdr").textContent="cloud offline"}}
+const $=id=>document.getElementById(id);
+async function attack(){const as=$("as"),at=$("at"),am=$("am"),al=$("al");await fetch("/api/attack",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sensor:+as.value,type:at.value,magnitude:+am.value,minutes:+al.value})})}
+async function ota(v){const r=await (await fetch("/api/ota",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v==="rollback"?{action:"rollback"}:{variant:v})})).json();document.getElementById("otamsg").textContent=`sent ${r.version} (${r.kb} KB), waiting for edge…`}
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>

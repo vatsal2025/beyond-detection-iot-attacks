@@ -1,0 +1,292 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{array}
+\graphicspath{{figs/}}
+\begin{document}
+
+\title{Beyond Detection: Naming Sensor Attacks on Low-Cost IoT Nodes with a Room Model at the Edge}
+
+\author{
+\IEEEauthorblockN{Vatsal Saxena}
+\IEEEauthorblockA{Department of Computer Science and Engineering \\ \textit{Shiv Nadar University} \\ \textit{Delhi NCR, India}}
+\and
+\IEEEauthorblockN{Shruti Sharma}
+\IEEEauthorblockA{Department of Computer Science and Engineering \\ \textit{Shiv Nadar University} \\ \textit{Delhi NCR, India}}
+}
+
+\maketitle
+
+\begin{abstract}
+Low-cost IoT sensors are easy to tamper with, and most anomaly detectors only say that a reading is wrong, not why. The right response depends on the cause: a stuck sensor needs replacing, a drifting one needs recalibration, and a replayed or spoofed stream is a security incident. We present a pipeline that detects and names four attacks on sensor streams (stuck, replay, spoof and drift) and runs on a microcontroller edge node. A joint room model, learned on site during commissioning, predicts each stream from the other sensors in the room, and isolation scores tell which stream an attack is on. Room-model residuals, window statistics and the residual of a small own-past forecaster feed an XGBoost gate and a four-class classifier, with the gate threshold chosen to keep false alarms at or below 2 percent. On the Intel Berkeley Lab data, tested on rooms never seen in training, the pipeline names attacks with a macro F1 of 0.668 at full resolution and 0.537 at DHT11 resolution. Re-implementations of the five closest published methods, run on the same data, folds and attacks, all scored lower in every condition we tested (McNemar p at most 3.4e-12). The full model runs on a 520 KB ESP32 with on-device commissioning; its C code gives the same decision as the Python model on 36,274 of 36,276 real windows.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Internet of Things, sensor attacks, attack classification, edge computing, TinyML, XGBoost, ESP32, anomaly detection
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+IoT systems act on sensor readings with no person in the loop. A building controller turns on cooling when a temperature sensor reads high, and a cold store raises an alarm when a probe crosses a limit. The sensors are cheap, exposed and connected over wireless links, so a reading can be frozen, replayed from the past, shifted by a fixed offset, or pushed away from the truth a little at a time. Each of these leads the controller to a wrong action.
+
+Most work on this problem stops at detection \cite{b12, b13}: the output is ``anomaly'' or ``normal''. Yet the response depends on the cause. A stuck sensor needs replacing, a drifting sensor needs recalibration, and a replayed or spoofed stream is a security incident. A system that names the attack lets the operator act at once. Prior work that does name fault types \cite{b1, b2, b3} targets natural faults rather than attacks, tests on the same sensors it was trained on, and uses models or placements whose cost on low-cost hardware is not measured.
+
+We exploit a simple fact: sensors in one room follow each other. During a commissioning period the edge node learns how each stream can be predicted from the others. An attack breaks this relation in a pattern that reveals both which stream is attacked and how. The contributions of this paper are:
+
+\begin{itemize}
+\item A joint room model for mixed low-cost sensors (two temperature and two humidity streams) with isolation scores that point to the attacked stream, combined with window statistics and an own-past forecaster residual into a two-stage gate and classifier that names stuck, replay, spoof and drift.
+\item A head-to-head comparison with re-implementations of the five closest published methods (Seba \cite{b1}, Jan \cite{b2}, CAFD \cite{b3}, GDN \cite{b12}, USAD \cite{b13}) on the same data, attacks and folds, on rooms never seen in training and under the same-room protocol most papers use, including detection at matched false alarm rates.
+\item A fair comparison of one unified model against four separate one-per-attack detectors with an equal tuning budget, and an analysis of how sensor resolution limits what can be seen.
+\item A deployment of the full model on an ESP32 edge node with on-device commissioning, verified end to end against the Python model, inside a device, edge and cloud system tested on real hardware.
+\end{itemize}
+
+
+\section{Related Work}
+\textbf{Fault type classification.} Seba et al. \cite{b1} forecast each Intel Lab sensor with a CNN-LSTM and classify the forecast residual into bias, drift, random and poly-drift faults with a CNN-MLP, reaching 98.21 percent accuracy under random cross-validation. Jan et al. \cite{b2} detect faults on the sensor with an autoencoder and diagnose five fault types centrally. CAFD \cite{b3} uses Extra-Trees on window statistics plus context from neighbouring temperature and humidity sensors and reports an 85.42 percent mean F1 over six faults, but only 57 percent for stuck faults. All three study natural faults, not attacks, and test on the sensors they trained on. Sharma et al. \cite{b6} document how common such faults are in real deployments.
+
+\textbf{Multivariate anomaly detection.} GDN \cite{b12} forecasts each sensor from a learned sensor graph and USAD \cite{b13} trains adversarial autoencoders on all streams. Both detect anomalies in industrial testbeds but do not name them, and both are deep models meant for servers.
+
+\textbf{Placement.} Ngo et al. \cite{b4} place detectors of growing size on the device, edge and cloud and pick one per input. Antonini et al. \cite{b5} run an isolation forest on an ESP32 in 16 ms with 80 KB of RAM, showing that tree models fit such boards. Replay attacks that hide a process change from the controller are a classic threat in control systems \cite{b7}.
+
+\textbf{Gap.} No prior work names faults and attacks together, tests on unseen rooms, compares against the closest methods on identical data, and runs the full model on a microcontroller. Table~\ref{tab1} summarises the differences.
+
+\begin{table}[htbp]
+\caption{Comparison with Closest Work}
+\label{tab1}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.76in}|>{\raggedright\arraybackslash}p{0.26in}|>{\raggedright\arraybackslash}p{0.40in}|>{\raggedright\arraybackslash}p{0.26in}|>{\raggedright\arraybackslash}p{0.40in}|>{\raggedright\arraybackslash}p{0.67in}|}
+\hline
+\textbf{} & \textbf{\cite{b1}} & \textbf{\cite{b2}} & \textbf{\cite{b3}} & \textbf{\cite{b12, b13}} & \textbf{Ours} \\ \hline
+Names the type & Faults & Faults & Faults & No & Faults and attacks \\ \hline
+Uses other sensors & No & No & Yes & Yes & Yes (room model) \\ \hline
+Unseen rooms tested & No & No & No & No & Yes \\ \hline
+Runs on an MCU & No & Detector only & No & No & Full model \\ \hline
+\end{tabular}
+\end{table}
+
+
+\section{Problem and Threat Model}
+A room has n co-located streams; in our hardware layout n = 4: temperature and humidity from two DHT11 modules. Let $x_{s}$(t) be the true value of stream s and $y_{s}$(t) the value the edge receives. During an attack on s from $t_{1}$ to $t_{2}$ the four types are: stuck, $y_{s}$(t) = $x_{s}$($t_{1}$); replay, $y_{s}$(t) = $x_{s}$(t - d) for a delay d; spoof, $y_{s}$(t) = $x_{s}$(t) + c; and drift, $y_{s}$(t) = $x_{s}$(t) + c (t - $t_{1}$)/($t_{2}$ - $t_{1}$). The attacker controls a node or its network path and changes what one or more streams report. We test two settings: every stream attacked on its own schedule (independent, the default) and one stream attacked at a time. The task is, for every stream and every window, to output normal or the attack type. We assume the room is clean during commissioning.
+
+
+\section{Method}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig_method.png}
+\caption{Pipeline on the edge node. Commissioning runs once on clean readings; every window then gives 35 features per stream, a gate decides normal or attack, and a classifier names the attack.}
+\label{fig1}
+\end{figure}
+
+\subsection{Joint Room Model and Isolation Scores}
+During commissioning the edge fits, for each stream, a least-squares model on all other streams:
+
+\begin{equation}
+\hat{x}_s(t)=\beta_{s0}+\sum_{j\neq s}\beta_{sj}\,y_j(t),\qquad r_s(t)=y_s(t)-\hat{x}_s(t)
+\end{equation}
+and records the noise level of each residual, never below the sensor's resolution. A joint model matters for mixed sensors: on the Intel data the mean temperature error of the pilot design, a median of one-to-one maps, was 1.86 degrees Celsius, against 0.27 for the joint model. Its weakness is that an attack on stream j also corrupts the predictions of the streams that use j. We turn this into a signal. An attack of size a on j moves $r_{j}$ by a and every other $r_{k}$ by -$\beta _{kj}$ a. With z the window-mean residuals divided by σ, and $v_{j}$ that expected pattern in noise units, the isolation score of stream s is
+
+\begin{equation}
+e_s=\frac{(\mathbf{z}\cdot\mathbf{v}_s)^2}{\lVert\mathbf{z}\rVert^2\,\lVert\mathbf{v}_s\rVert^2}
+\end{equation}
+which is near 1 when the residuals look like an attack on s.
+
+\subsection{Features}
+For each stream and each 60-sample window the edge computes 35 features in three groups. \textbf{Room model (14):} mean, spread, minimum, maximum and slope of $r_{s}$; spread of the raw reading; longest run of equal readings; share of zero steps; correlation between the steps of the stream and of its prediction; mean absolute step; and four isolation features: $\|$z$\|$, $e_{s}$, the margin of $e_{s}$ over the best other stream, and $z_{s}$. \textbf{Window statistics (15):} ten statistics of the reading standardised with the commissioning mean and spread, and five of its difference to same-type neighbours. \textbf{Own-past residual (6):} statistics of the residual of a ridge forecaster of the stream from its own last five readings, fitted during commissioning. The first group sees the room, the other two see the stream alone; Section VII-C measures what each adds.
+
+\subsection{Two-Stage Classifier with a False Alarm Cap}
+An XGBoost \cite{b8} gate decides normal or attack, and only flagged windows reach a four-class XGBoost classifier that names the type. Normal windows outnumber attacks, so the gate focuses on that split while the classifier only separates attack types, and the edge ships two models instead of four. The gate threshold is not fixed at 0.5: it is the value with the best macro F1 on validation rooms among those that keep false alarms at or below 2 percent, since false alarms are what make operators ignore a system. Hyper-parameters are tuned by random search on an inner split of the training rooms.
+
+\subsection{Placement}
+The classifier needs all streams at once, so it runs on the edge node, which is the first point that sees the whole room. A model on a single node, given only its own readings, reached a macro F1 of 0.66 against 0.88 at the edge on the simulated room, with replay and spoof near 0.24. Nodes therefore run only an 81-byte stuck check, and the cloud receives alerts and summaries, never raw readings.
+
+
+\section{Edge Implementation}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig_architecture_paper.png}
+\caption{System architecture. The ESP32 edge node learns the room, computes the features and runs both models; only decisions leave the room.}
+\label{fig2}
+\end{figure}
+
+Fig.~\ref{fig2} shows the system. Node A, a NodeMCU ESP8266 with a DHT11, sends its readings to the edge over UDP. The edge, an ESP32-PICO-KIT with its own DHT11 (dual-core 240 MHz, 520 KB SRAM, 4 MB flash), receives the four streams. Node C, an Arduino Uno with a PIR sensor, reports room occupancy to the edge over a UART line through a resistor divider; occupancy is attached to each alert as context. A laptop acts as the cloud: an MQTT \cite{b10} broker and a dashboard that receive only alerts and summaries.
+
+\textbf{On-device commissioning.} The edge records two days of clean readings at one reading per minute (46 KB), then fits the room model, the noise levels, the standardisation and the four ridge forecasters itself, in double precision, and stores them in flash so that a reboot does not need a new commissioning. \textbf{Inference.} Every 30 readings the edge computes the 35 features of each stream from a 65-reading buffer and evaluates the gate (400 trees) and classifier (1600 trees, 13,704 nodes in all), exported from XGBoost to plain C. An alert is sent when two consecutive decisions agree.
+
+\textbf{Verification.} The exported trees gave the same class as XGBoost on 5,000 of 5,000 probe inputs (largest gate probability difference 1.8e-06). We then compiled the firmware's own feature and commissioning code for the laptop and ran it end to end on all 38 Intel recording periods with injected attacks: the C code commissioned on the clean readings, computed the features and decided every window. It agreed with the Python model on 36,274 of 36,276 decisions; the 2 others sit within one float rounding step of a tree split. This test exposed two places where a feature was decided by floating-point noise rather than by the data: the step correlation of a perfectly linear window, and the spread of a constant window (about 1e-16 instead of 0). Both are now defined exactly (no correlation; zero spread) in the Python and C code, and all results in this paper use these definitions. \textbf{Cost.} The firmware builds to 1,229 KB of flash (40 percent of a 3 MB application partition) and 105 KB of static RAM, leaving 215 KB for Wi-Fi and MQTT. Both models fit, and the decision runs once every 30 minutes, so time is not a constraint.
+
+
+\section{Experimental Setup}
+\textbf{Data.} The Intel Berkeley Lab data \cite{b11} has 2.3 million readings from 54 motes over 36 days. We removed invalid values, resampled to one reading per minute and grouped motes within 6 m into rooms, which gave 38 recording periods of two motes (2 temperature and 2 humidity streams, 266 room-days) and 10 periods of four temperature motes. To match cheap sensors we also rounded readings to the DHT11 step of 1 degree Celsius and 1 percent humidity. A simulated room with four temperature sensors (20 days, five seeds) gives a clean reference.
+
+\textbf{Attacks.} After a two-day commissioning, attacks of 90 to 300 minutes cover about 20 percent of the time. Spoof offsets are 0.6 to 2 degrees Celsius, drifts reach 1 to 3 degrees Celsius, humidity attacks are 2.5 times larger in percent, and replays use readings from 2 hours to 1 day earlier.
+
+\textbf{Protocol.} Windows of 60 minutes every 30 minutes, labelled by the attack covering them, are evaluated with leave-rooms-out 5-fold cross-validation: a test room is never seen in training. We also report the protocol most papers use, random windows with the same rooms in training and testing. Every supervised method gets the same random-search budget of 8 configurations, tuned on the training rooms only, with scikit-learn \cite{b9} and XGBoost. All random seeds are fixed, and one script regenerates every number in Tables II to V. Unsupervised detectors are trained on clean windows, and their threshold is the one with the best detection F1 on the training rooms.
+
+\textbf{Baselines.} We re-implemented the core idea of each closest method on our windows. Seba-style \cite{b1}: residual statistics of a per-stream own-past forecaster, classified by an MLP. Jan-style \cite{b2}: an autoencoder detector on the stream's window and an SVM that names detected windows. CAFD-style \cite{b3}: Extra-Trees on window statistics and context from same-type neighbours. GDN-style \cite{b12}: deviation of each stream from a forecaster that uses all streams' recent past. USAD-style \cite{b13}: reconstruction error of an autoencoder over all streams. These are light re-implementations, not the authors' code. The last two only detect.
+
+\textbf{Metrics.} Naming is scored by macro F1 over the five classes (normal and four attacks), so rare attacks count as much as normal windows. Detection is scored by the F1 of attack against normal, the false alarm rate on clean windows, the ROC AUC, and the share of attack windows caught when every method is held to the same false alarm rate. Paired McNemar tests check whether two methods differ on the same windows.
+
+
+\section{Results}
+\subsection{Comparison with Published Methods}
+Table~\ref{tab2} gives naming and detection for every method in four conditions, and Fig.~\ref{fig3} shows naming. Our final model has the best naming macro F1 and the best detection F1 in every condition. On unseen rooms at full resolution it names attacks with 0.668 against 0.625 for the next best (Seba-style); at DHT11 resolution the gap grows to 0.537 against 0.471 (CAFD-style), because coarse steps flatten the statistics of a single stream while the room model still sees the stream leave its neighbours. Under the same-room protocol the scores of all methods rise, and ours stays ahead (0.745 against 0.655). Every McNemar test against a re-implemented method favours our model (p at most 3.4e-12). The detect-only methods trail by a wide margin on these slow, small attacks, and cannot name them.
+
+\begin{table*}[htbp]
+\caption{Naming Macro F1 / Detection F1 on the Same Data, Attacks and Folds}
+\label{tab2}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.36in}|>{\raggedright\arraybackslash}p{1.25in}|>{\raggedright\arraybackslash}p{1.25in}|>{\raggedright\arraybackslash}p{1.25in}|>{\raggedright\arraybackslash}p{1.25in}|}
+\hline
+\textbf{Method} & \textbf{Intel, unseen rooms} & \textbf{Intel, DHT11 res.} & \textbf{Simulated rooms} & \textbf{Intel, same rooms} \\ \hline
+Ours (final) & 0.668 / 0.754 & 0.537 / 0.632 & 0.879 / 0.928 & 0.745 / 0.814 \\ \hline
+Ours, 14 features & 0.639 / 0.717 & 0.555 / 0.649 & 0.868 / 0.917 & 0.683 / 0.758 \\ \hline
+Seba-style \cite{b1} & 0.625 / 0.706 & 0.447 / 0.502 & 0.712 / 0.784 & 0.632 / 0.717 \\ \hline
+CAFD-style \cite{b3} & 0.588 / 0.653 & 0.471 / 0.534 & 0.813 / 0.860 & 0.655 / 0.706 \\ \hline
+Jan-style \cite{b2} & 0.306 / 0.329 & 0.329 / 0.312 & 0.441 / 0.412 & - \\ \hline
+GDN-style \cite{b12} & - / 0.455 & - / 0.420 & - / 0.615 & - \\ \hline
+USAD-style \cite{b13} & - / 0.418 & - / 0.364 & - / 0.539 & - \\ \hline
+\end{tabular}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig_comparison.png}
+\caption{Naming macro F1 of our final model and the re-implemented methods that name attacks, in the four test conditions of Table~\ref{tab2}.}
+\label{fig3}
+\end{figure}
+
+\subsection{Detection at Equal False Alarm Rates}
+Comparing detectors at their own thresholds mixes sensitivity with the choice of threshold. Table~\ref{tab3} fixes the false alarm rate for all methods. Our model has the highest AUC (0.940) and catches 0.658 of attack windows at 2 percent false alarms, against 0.591 for the Seba-style and 0.522 for the CAFD-style model. At its operating point it raises 1.7\% false alarms.
+
+\begin{table}[htbp]
+\caption{Detection at Matched False Alarm Rates (Intel, Unseen Rooms)}
+\label{tab3}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.89in}|>{\raggedright\arraybackslash}p{0.42in}|>{\raggedright\arraybackslash}p{0.32in}|>{\raggedright\arraybackslash}p{0.37in}|>{\raggedright\arraybackslash}p{0.37in}|>{\raggedright\arraybackslash}p{0.37in}|}
+\hline
+\textbf{Method} & \textbf{FA at own thr.} & \textbf{AUC} & \textbf{Caught @1\%} & \textbf{Caught @2\%} & \textbf{Caught @5\%} \\ \hline
+Ours (final) & 1.7\% & 0.940 & 0.600 & 0.658 & 0.741 \\ \hline
+Ours, 14 features & 5.2\% & 0.918 & 0.459 & 0.526 & 0.652 \\ \hline
+Seba-style \cite{b1} & 1.3\% & 0.832 & 0.558 & 0.591 & 0.642 \\ \hline
+CAFD-style \cite{b3} & 1.8\% & 0.907 & 0.472 & 0.522 & 0.640 \\ \hline
+Jan-style \cite{b2} & 45.7\% & 0.528 & 0.043 & 0.067 & 0.134 \\ \hline
+GDN-style \cite{b12} & 29.3\% & 0.692 & 0.029 & 0.061 & 0.167 \\ \hline
+USAD-style \cite{b13} & 39.5\% & 0.648 & 0.051 & 0.080 & 0.153 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{What Each Part Adds}
+Table~\ref{tab4} adds the parts of the final model one at a time. The 14 room-model features alone already beat every baseline in naming, but raise 5.2\% false alarms. A tuned threshold alone helps little. Window statistics add 0.032 and the own-past residual a further 0.017 macro F1. The false alarm cap then cuts false alarms from 6.0\% to 1.7\% at a cost of 0.025 macro F1, a trade we choose deliberately.
+
+\begin{table}[htbp]
+\caption{Ablation (Intel, Unseen Rooms)}
+\label{tab4}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.22in}|>{\raggedright\arraybackslash}p{0.34in}|>{\raggedright\arraybackslash}p{0.44in}|>{\raggedright\arraybackslash}p{0.39in}|>{\raggedright\arraybackslash}p{0.44in}|}
+\hline
+\textbf{Model} & \textbf{Naming} & \textbf{Detection} & \textbf{False alarms} & \textbf{Naming, DHT11} \\ \hline
+14 room-model features & 0.639 & 0.717 & 5.2\% & 0.555 \\ \hline
++ tuned gate threshold & 0.644 & 0.717 & 10.8\% & 0.569 \\ \hline
++ window statistics & 0.677 & 0.749 & 8.6\% & 0.576 \\ \hline
++ own-past residual & 0.694 & 0.777 & 6.0\% & 0.579 \\ \hline
++ 2\% false alarm cap (final) & 0.668 & 0.754 & 1.7\% & 0.537 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Which Attacks Are Hard}
+Table~\ref{tab5} gives per-class F1 at full resolution. Stuck is easy for every method that sees the stream's own window. Our largest gain is on replay (0.45 against at most 0.32 for the baselines): a replayed stream is a real recording and looks normal on its own, but it no longer follows the other sensors of the room. Spoof is the hardest class for every method (at most 0.26), because real rooms also drift apart slowly over days through sunlight, air conditioning and people, and that slow change looks like a small offset.
+
+\begin{table}[htbp]
+\caption{Per-Class F1 (Intel, Unseen Rooms, Full Resolution)}
+\label{tab5}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.96in}|>{\raggedright\arraybackslash}p{0.38in}|>{\raggedright\arraybackslash}p{0.33in}|>{\raggedright\arraybackslash}p{0.38in}|>{\raggedright\arraybackslash}p{0.33in}|>{\raggedright\arraybackslash}p{0.33in}|}
+\hline
+\textbf{Method} & \textbf{Normal} & \textbf{Stuck} & \textbf{Replay} & \textbf{Spoof} & \textbf{Drift} \\ \hline
+Ours (final) & 0.94 & 0.98 & 0.45 & 0.26 & 0.71 \\ \hline
+Ours, 14 features & 0.92 & 0.97 & 0.44 & 0.17 & 0.68 \\ \hline
+Seba-style \cite{b1} & 0.93 & 0.98 & 0.30 & 0.24 & 0.68 \\ \hline
+CAFD-style \cite{b3} & 0.92 & 0.98 & 0.32 & 0.07 & 0.65 \\ \hline
+Jan-style \cite{b2} & 0.64 & 0.28 & 0.16 & 0.13 & 0.31 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{One Unified Model Against Four Detectors}
+We also compared the unified gate and classifier with four one-against-normal XGBoost detectors, where the most confident detector names the attack, with the same 35 features and the same tuning budget (Table~\ref{tab6}). The unified model scored at least as high in 5 of 5 conditions, was significantly better in 2 and significantly worse in 0. One model therefore costs no accuracy, replaces four, and avoids rules for detectors that fire together.
+
+\begin{table}[htbp]
+\caption{Unified Versus Four Separate Detectors (Macro F1, 35 Features)}
+\label{tab6}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.48in}|>{\raggedright\arraybackslash}p{0.45in}|>{\raggedright\arraybackslash}p{0.50in}|>{\raggedright\arraybackslash}p{0.50in}|}
+\hline
+\textbf{Data and attacks} & \textbf{Unified} & \textbf{Separate} & \textbf{McNemar p} \\ \hline
+Simulated rooms & 0.879 & 0.833 & $<$ 0.001 \\ \hline
+Intel, independent attacks & 0.691 & 0.678 & 0.17 \\ \hline
+Intel, one attack at a time & 0.685 & 0.659 & 0.04 \\ \hline
+DHT11 res., independent & 0.563 & 0.542 & 0.94 \\ \hline
+DHT11 res., one at a time & 0.529 & 0.529 & 0.51 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Effect of Sensor Resolution}
+Fig.~\ref{fig4} shows per-class F1 as temperature readings are rounded to the steps of real sensors. Stuck detection falls from 0.96 with fine readings to 0.04 at a 1 degree step, since a coarse sensor often repeats the same value for many minutes in a normal room. Drift goes the other way, from 0.46 to 0.99, because a slow ramp becomes a clear staircase. The boards' computing power was never the limit; the sensor's resolution decides which attacks are visible at all.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig_resolution.png}
+\caption{Per-class F1 against temperature sensor resolution (Intel, 2 temperature and 2 humidity streams, one attack at a time, 14 room-model features).}
+\label{fig4}
+\end{figure}
+
+\subsection{System Test on Hardware}
+Before the ESP32 edge firmware, we ran the system live with a laptop as gateway, a NodeMCU and an ESP32 as nodes, an Arduino with a PIR sensor and the 14-feature model, sampling every 3 seconds. The node stuck check took 177 $\mu$s on the ESP32, 661 $\mu$s on the ESP8266 and 4.25 ms on the Arduino Uno. Median node-to-gateway delay over Wi-Fi and MQTT was 0.91 to 0.99 s, no readings were lost in the final run, and the cloud received 94.9 to 97.7 percent less data than a cloud-only design. After calibrating the model on the room, the live runs detected 5 and 4 of 5 attacks. These fast runs show that the data path works on real boards; with 3-minute windows of DHT11 readings their accuracy is not representative, so the accuracy claims of this paper rest on the Intel experiments.
+
+
+\section{Discussion and Limitations}
+Our numbers are lower than the 98.21 percent accuracy of \cite{b1} on the same Intel data. The difference is the task and the protocol, not the method: \cite{b1} classifies four natural faults without attacks under random cross-validation over the same sensors, while we name attacks in rooms never seen in training. Run on our protocol, the core idea of \cite{b1} scored below our model in every condition. The same holds for the same-room protocol, where every method scores higher but the ranking does not change.
+
+\textbf{Limitations.} The baselines are our re-implementations of each method's core idea with light models; the original deep models may score differently. All attacks are synthetic and follow our attack model; an adaptive attacker who also shifts the neighbouring sensors consistently would evade the room model. At DHT11 resolution the false alarm cap lowers naming slightly, from 0.555 for the 14-feature model at 3.8\% false alarms to 0.537 at 1.9\%. The ESP32 firmware is verified by compilation and an end-to-end test of its code on the laptop; a multi-day run on the board is still to be done. Commissioning assumes a clean room for two days.
+
+
+\section{Conclusion}
+Naming a sensor attack, not only detecting it, is possible on low-cost hardware. A joint room model learned on site, with isolation scores, window statistics and an own-past residual, feeds a gate and a classifier that beat re-implementations of the five closest published methods on identical data, on rooms never seen in training and under the usual same-room protocol, while holding false alarms at about 2 percent. One unified model is as good as four separate detectors, and the full model, including commissioning, runs on an ESP32 with the same decisions as on a laptop. Future work is a multi-day hardware deployment with more rooms, adaptive attackers that move several sensors together, and encrypted MQTT with per-node credentials.
+
+\section*{Acknowledgment}
+We thank Prof. Karnish Tapadar for guidance and for the feedback that led us to compare against the closest published methods. The source code, firmware, experiment scripts and result files are available at https://github.com/vatsal2025/beyond-detection-iot-attacks.
+
+\begin{thebibliography}{00}
+\bibitem{b1} A. M. Seba, K. A. Gemeda, and P. J. Ramulu, ``Prediction and classification of IoT sensor faults using hybrid deep learning model,'' \textit{Discover Applied Sciences}, vol. 6, no. 1, 2024, doi: 10.1007/s42452-024-05633-7.
+\bibitem{b2} S. U. Jan, Y. D. Lee, and I. S. Koo, ``A distributed sensor-fault detection and diagnosis framework using machine learning,'' \textit{Information Sciences}, vol. 547, pp. 777-796, Feb. 2021.
+\bibitem{b3} U. Saeed, Y.-D. Lee, S. U. Jan, and I. Koo, ``CAFD: Context-aware fault diagnostic scheme towards sensor faults utilizing machine learning,'' \textit{Sensors}, vol. 21, no. 2, p. 617, Jan. 2021.
+\bibitem{b4} M. V. Ngo, T. Luo, and T. Q. S. Quek, ``Adaptive anomaly detection for Internet of Things in hierarchical edge computing: A contextual-bandit approach,'' \textit{ACM Transactions on Internet of Things}, vol. 3, no. 1, 2021.
+\bibitem{b5} M. Antonini, M. Pincheira, M. Vecchio, and F. Antonelli, ``An adaptable and unsupervised TinyML anomaly detection system for extreme industrial environments,'' \textit{Sensors}, vol. 23, no. 4, p. 2344, 2023.
+\bibitem{b6} A. B. Sharma, L. Golubchik, and R. Govindan, ``Sensor faults: Detection methods and prevalence in real-world datasets,'' \textit{ACM Transactions on Sensor Networks}, vol. 6, no. 3, pp. 1-39, 2010.
+\bibitem{b7} Y. Mo and B. Sinopoli, ``Secure control against replay attacks,'' in \textit{Proc. 47th Annual Allerton Conference on Communication, Control, and Computing}, 2009, pp. 911-918.
+\bibitem{b8} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \textit{Proc. 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 2016, pp. 785-794.
+\bibitem{b9} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825-2830, 2011.
+\bibitem{b10} A. Banks and R. Gupta, Eds., \textit{MQTT Version 3.1.1}, OASIS Standard, Oct. 2014.
+\bibitem{b11} P. Bodik, W. Hong, C. Guestrin, S. Madden, M. Paskin, and R. Thibaux, ``Intel lab data,'' 2004. [Online]. Available: \url{http://db.csail.mit.edu/labdata/labdata.html}
+\bibitem{b12} A. Deng and B. Hooi, ``Graph neural network-based anomaly detection in multivariate time series,'' in \textit{Proc. AAAI Conference on Artificial Intelligence}, vol. 35, no. 5, 2021, pp. 4027-4035.
+\bibitem{b13} J. Audibert, P. Michiardi, F. Guyard, S. Marti, and M. A. Zuluaga, ``USAD: UnSupervised anomaly detection on multivariate time series,'' in \textit{Proc. 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 2020, pp. 3395-3404.
+\end{thebibliography}
+
+\end{document}

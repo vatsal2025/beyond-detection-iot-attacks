@@ -1,0 +1,11 @@
+{
+ "board": "ESP8266 NodeMCU v3 (node A)",
+ "samples": 85,
+ "selfcheck_us": [
+  661
+ ],
+ "heap_free_min": 31352,
+ "heap_free_max": 31856,
+ "sample_interval_s_mean": 2.9482191815788363,
+ "sample_interval_s_std": 0.3370722617215806
+}

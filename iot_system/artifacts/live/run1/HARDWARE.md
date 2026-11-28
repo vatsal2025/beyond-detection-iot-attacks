@@ -1,0 +1,48 @@
+# Hardware run
+
+Sample period 3 s (fast test), window 60 samples = 3 min. 1073 aligned samples (977 with all 4 streams).
+
+| Stream | Range (1st–99th percentile) |
+|---|---|
+| temp A (NodeMCU) | 25.0 – 28.7 |
+| temp B (PICO-KIT) | 23.2 – 27.1 |
+| humidity A (NodeMCU) | 7.0 – 7.0 |
+| humidity B (PICO-KIT) | 39.0 – 46.9 |
+
+## Attacks (lab mode, one stream at a time)
+
+| Stream | Attack | Length | Detected | Predicted as | Delay |
+|---|---|---|---|---|---|
+| temp A (NodeMCU) | spoof | 60 samples | yes | drift | 99.0 s |
+| humidity A (NodeMCU) | replay | 60 samples | no | – | – s |
+| temp B (PICO-KIT) | stuck | 60 samples | no | – | – s |
+| temp B (PICO-KIT) | spoof | 60 samples | yes | spoof, stuck | 153.0 s |
+| humidity B (PICO-KIT) | drift | 63 samples | yes | drift | 189.0 s |
+
+Windows scored: 92; accuracy 0.761; macro F1 (classes present) 0.278; detection recall 0.50; false alarms on clean windows 0.176.
+
+## System
+
+* Device → edge latency: median 991.3 ms, p95 1199.7 ms (Wi-Fi + MQTT, NTP clocks)
+* Edge inference: 2.378 ms per step for all 4 streams (laptop CPU)
+* Readings in: 2044 (208459 B); upstream: 25 msgs (4823 B) → 97.7% less WAN traffic than sending raw readings
+* Lost (sequence gaps): 0, duplicates: 0, late: 0, sensor errors: 0, filled samples: 54, node reboots: 6
+
+## Device tier: the model on cheap nodes
+
+| | NodeMCU v3 (ESP8266, node A) | ESP32-PICO-KIT (node B) | Arduino Uno (ATmega328P, node C) |
+|---|---|---|---|
+| CPU / RAM | 80 MHz, 1 core, 80 KB RAM | 240 MHz, 2 cores, 320 KB RAM | 16 MHz, 2 KB SRAM |
+| Job | DHT11 (T + RH), stuck self-check, OLED, Wi-Fi/MQTT, lab attacks | DHT11 (T + RH), stuck self-check, Wi-Fi/MQTT, lab attacks | PIR, stuck self-check benchmark, USB serial |
+| Firmware image | 303 KB of 1 MB flash | 997 KB of 1.25 MB app partition | 5.8 KB of 32 KB flash |
+| Static RAM | 45.4 KB of 80 KB (56%) | 99.5 KB of 320 KB (30%) | 596 B of 2 KB (29%) |
+| Free heap while running | 31352 B | 180548 B | 1440 B |
+| Stuck self-check (4 features + 9-node tree, 60 samples) | 661 µs | 177, 178 µs | 4.25 ms + 4.9 µs |
+| Self-check model size | 81 B per stream kind | 81 B per stream kind | 81 B |
+| Sample period (target 3 s) | 2.95 ± 0.34 s | 3.000 ± 0.010 s | event-driven |
+| Payload per reading | ~85 B JSON (protocol v2) | ~85 B JSON | 1 line / event |
+
+## Edge tier (laptop gateway)
+
+* Edge gateway process: 4.9% of one CPU core, 119.3 MB RAM (XGBoost gate + 4-class classifier, 696 KB model); whole stack incl. broker, dashboard, bridge: 375 MB
+* Fits a Raspberry Pi 4 class gateway (1–8 GB RAM) with large margin; the lite model is 159 KB

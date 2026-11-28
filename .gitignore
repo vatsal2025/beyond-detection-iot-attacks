@@ -1,0 +1,37 @@
+# Only the research code, firmware, results and paper are published. Course decks, documents and the
+# course report (which holds roll numbers) stay local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/pilot_experiment.py
+!/iot_system/
+!/paper/
+
+# secrets: Wi-Fi password, MQTT passwords, OTA signing key
+iot_system/secrets/
+iot_system/firmware/esp32_node/config.h
+**/mqtt_passwords.json
+
+# build output and host test binaries
+**/build/
+**/_host/
+*.bak
+__pycache__/
+*.pyc
+
+# data: downloaded by iot_system/data/intel.py
+iot_system/data/raw/
+iot_system/data/cache/
+
+# transient SQLite files and the scratch live folder (archived runs are in live/run1..3)
+*.db-shm
+*.db-wal
+iot_system/artifacts/live/*.db
+iot_system/artifacts/live/*.log
+iot_system/artifacts/live/*.csv
+iot_system/artifacts/edge_models*/
+iot_system/artifacts/room35_segments.npz
+
+# generated paper preview html
+paper/paper.html

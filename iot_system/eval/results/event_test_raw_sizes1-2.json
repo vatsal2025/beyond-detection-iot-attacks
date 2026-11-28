@@ -1,0 +1,61 @@
+{
+ "profile": "raw",
+ "stride": 10,
+ "train_sizes": "1,2",
+ "trials": 325,
+ "all5_detected": 0.7169230769230769,
+ "all5_named": 0.13538461538461538,
+ "all5_both": 0.13538461538461538,
+ "mean_detected_of_5": 4.68,
+ "mean_named_of_5": 3.4676923076923076,
+ "false_alarm_clean_windows": 0.027927927927927927,
+ "per_attack": {
+  "spoof on stream 0": {
+   "detected": 0.9661538461538461,
+   "named": 0.6584615384615384,
+   "named_as": {
+    "drift": 40,
+    "spoof": 214,
+    "null": 11,
+    "replay": 60
+   }
+  },
+  "drift on stream 3": {
+   "detected": 0.9907692307692307,
+   "named": 0.7046153846153846,
+   "named_as": {
+    "drift": 229,
+    "spoof": 8,
+    "replay": 85,
+    "null": 3
+   }
+  },
+  "stuck on stream 0": {
+   "detected": 1.0,
+   "named": 1.0,
+   "named_as": {
+    "stuck": 325
+   }
+  },
+  "replay on stream 3": {
+   "detected": 0.8153846153846154,
+   "named": 0.5538461538461539,
+   "named_as": {
+    "null": 60,
+    "spoof": 78,
+    "replay": 180,
+    "drift": 7
+   }
+  },
+  "spoof on stream 1": {
+   "detected": 0.9076923076923077,
+   "named": 0.5507692307692308,
+   "named_as": {
+    "null": 30,
+    "spoof": 179,
+    "replay": 84,
+    "drift": 32
+   }
+  }
+ }
+}

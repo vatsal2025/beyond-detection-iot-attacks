@@ -1,0 +1,132 @@
+{
+ "t": 598591820,
+ "model": "v1_room",
+ "link": {
+  "msgs_in": 2636,
+  "bytes_in": 267598,
+  "msgs_out": 30,
+  "bytes_out": 13641,
+  "filled": 0,
+  "alerts": 13,
+  "dup": 0,
+  "late": 0,
+  "bad": 0,
+  "sensor_err": 0,
+  "lost_seq": 0,
+  "reboots": 0,
+  "gaps": 0,
+  "no_data_windows": 0
+ },
+ "infer_ms_p50": 1.784,
+ "lag": {
+  "lag_ms_p50": 912.0,
+  "lag_ms_p95": 1001.4,
+  "occupied_last_hour": 1.0
+ },
+ "sensors": [
+  {
+   "sid": 0,
+   "v": 26.1,
+   "label": "replay",
+   "device_sc": 0
+  },
+  {
+   "sid": 1,
+   "v": 25.3,
+   "label": "spoof",
+   "device_sc": 0
+  },
+  {
+   "sid": 2,
+   "v": 7.0,
+   "label": "normal",
+   "device_sc": 0
+  },
+  {
+   "sid": 3,
+   "v": 42.0,
+   "label": "normal",
+   "device_sc": 0
+  }
+ ],
+ "status": {
+  "status": "online",
+  "model": "v1_room",
+  "msg": "restarted; commissioning restored from local storage"
+ },
+ "events": [
+  {
+   "event": "node_online",
+   "sid": 0,
+   "fw": "2.1",
+   "boot": 769652853,
+   "wall": "15:28:02"
+  },
+  {
+   "event": "node_online",
+   "sid": 1,
+   "fw": "2.1",
+   "boot": 275171312,
+   "wall": "15:28:02"
+  }
+ ],
+ "score": {
+  "n_windows": 240,
+  "no_data_windows": 0,
+  "acc": 0.7166666666666667,
+  "macro_f1": 0.3963598805721428,
+  "macro_f1_pilot_rule": 0.42132104216696364,
+  "per_class": [
+   0.8337730870712401,
+   0.21052631578947367,
+   0.0,
+   0.4375,
+   0.5
+  ],
+  "false_alarm": 0.23671497584541062,
+  "false_alarm_clean": 0.20903954802259886,
+  "det_recall": 0.5757575757575758,
+  "events": 5,
+  "events_detected": 4,
+  "events_typed_right": 4,
+  "delay_median_min": 24.0,
+  "delay_p90_min": 29.0,
+  "cm": [
+   [
+    158,
+    28,
+    8,
+    13,
+    0
+   ],
+   [
+    2,
+    4,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    7,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    0,
+    3
+   ]
+  ]
+ }
+}

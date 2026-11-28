@@ -1,0 +1,8 @@
+{
+ "mcu": "ATmega328P @16 MHz",
+ "features_us": 4251.5,
+ "tree_us": 4.94,
+ "free_sram_bytes": 1440,
+ "stream_state_bytes": 384,
+ "measured": 1795773484.411065
+}

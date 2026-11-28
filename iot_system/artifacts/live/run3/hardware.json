@@ -1,0 +1,225 @@
+{
+ "period_s": 3.0,
+ "windows_scored": 240,
+ "acc": 0.7166666666666667,
+ "macro_f1_present_classes": 0.3963598805721428,
+ "det_recall": 0.5757575757575758,
+ "false_alarm_clean": 0.20903954802259886,
+ "cm": [
+  [
+   158,
+   28,
+   8,
+   13,
+   0
+  ],
+  [
+   2,
+   4,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   5,
+   7,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   0,
+   3
+  ]
+ ],
+ "events": [
+  {
+   "stream": "temp B (PICO-KIT)",
+   "attack": "spoof",
+   "samples": 60,
+   "detected": true,
+   "predicted": [
+    "spoof"
+   ],
+   "majority": "spoof",
+   "correct_type": true,
+   "delay_samples": 9,
+   "delay_s": 27.0
+  },
+  {
+   "stream": "humidity B (PICO-KIT)",
+   "attack": "drift",
+   "samples": 90,
+   "detected": true,
+   "predicted": [
+    "drift",
+    "replay",
+    "stuck"
+   ],
+   "majority": "drift",
+   "correct_type": true,
+   "delay_samples": 19,
+   "delay_s": 57.0
+  },
+  {
+   "stream": "humidity B (PICO-KIT)",
+   "attack": "replay",
+   "samples": 60,
+   "detected": false,
+   "predicted": [],
+   "majority": null,
+   "correct_type": false,
+   "delay_samples": null,
+   "delay_s": null
+  },
+  {
+   "stream": "temp A (NodeMCU)",
+   "attack": "spoof",
+   "samples": 60,
+   "detected": true,
+   "predicted": [
+    "replay",
+    "spoof"
+   ],
+   "majority": "replay",
+   "correct_type": false,
+   "delay_samples": 29,
+   "delay_s": 87.0
+  },
+  {
+   "stream": "temp A (NodeMCU)",
+   "attack": "stuck",
+   "samples": 60,
+   "detected": true,
+   "predicted": [
+    "replay",
+    "stuck"
+   ],
+   "majority": "stuck",
+   "correct_type": true,
+   "delay_samples": 29,
+   "delay_s": 87.0
+  }
+ ],
+ "link": {
+  "msgs_in": 2636,
+  "bytes_in": 267598,
+  "msgs_out": 30,
+  "bytes_out": 13641,
+  "filled": 0,
+  "dup": 0,
+  "late": 0,
+  "sensor_err": 0,
+  "lost_seq": 0,
+  "reboots": 0,
+  "gaps": 0,
+  "lag_ms_p50": 912.0,
+  "lag_ms_p95": 1001.4,
+  "infer_ms_p50": 1.784,
+  "occupied_last_hour": 1.0,
+  "uplink_saving": 0.9490242826926958
+ },
+ "commission_quality": {
+  "res_std": [
+   0.25149958467820893,
+   0.21617410593844585,
+   0.001,
+   0.43021093629618523
+  ],
+  "flat": [
+   2
+  ]
+ },
+ "readings_aligned": 668,
+ "readings_complete": 668,
+ "stream_ranges": {
+  "temp A (NodeMCU)": [
+   25.0,
+   29.8
+  ],
+  "temp B (PICO-KIT)": [
+   22.3,
+   25.3
+  ],
+  "humidity A (NodeMCU)": [
+   6.0,
+   10.0
+  ],
+  "humidity B (PICO-KIT)": [
+   42.0,
+   51.146300000000004
+  ]
+ },
+ "arduino_bench": {
+  "mcu": "ATmega328P @16 MHz",
+  "features_us": 4251.5,
+  "tree_us": 4.94,
+  "free_sram_bytes": 1440,
+  "stream_state_bytes": 384,
+  "measured": 1795773484.411065
+ },
+ "device_tier": {
+  "nodeA": {
+   "board": "ESP8266 NodeMCU v3 (node A)",
+   "samples": 85,
+   "selfcheck_us": [
+    661
+   ],
+   "heap_free_min": 31352,
+   "heap_free_max": 31856,
+   "sample_interval_s_mean": 2.9482191815788363,
+   "sample_interval_s_std": 0.3370722617215806
+  },
+  "nodeB": {
+   "board": "ESP32-PICO-D4 (node B)",
+   "samples": 34,
+   "selfcheck_us": [
+    177,
+    178
+   ],
+   "heap_free_min": 180548,
+   "heap_free_max": 180548,
+   "sample_interval_s_mean": 2.999749790538441,
+   "sample_interval_s_std": 0.009859204759822484
+  },
+  "arduino": {
+   "mcu": "ATmega328P @16 MHz",
+   "features_us": 4251.5,
+   "tree_us": 4.94,
+   "free_sram_bytes": 1440,
+   "stream_state_bytes": 384,
+   "measured": 1795773484.411065
+  },
+  "edge": {
+   "measured": "2026-11-27, 30 s sample during the hardware run, laptop i7 16 threads",
+   "edge_gateway": {
+    "cpu_pct_one_core": 4.9,
+    "rss_mb": 119.3,
+    "threads": 49
+   },
+   "cloud_dashboard": {
+    "cpu_pct_one_core": 0.2,
+    "rss_mb": 92.7
+   },
+   "broker_amqtt": {
+    "cpu_pct_one_core": 0.3,
+    "rss_mb": 84.1
+   },
+   "serial_bridge": {
+    "cpu_pct_one_core": 0.0,
+    "rss_mb": 79.2
+   },
+   "total_rss_mb": 375
+  }
+ }
+}

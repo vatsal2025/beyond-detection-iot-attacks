@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "profile": "dht11_dec",
+ "mode": "joint",
+ "n_features": 14,
+ "features": [
+  "res_mean",
+  "res_std",
+  "res_min",
+  "res_max",
+  "res_slope",
+  "raw_std",
+  "longest_run",
+  "frac_flat",
+  "nb_corr",
+  "mean_abs_step",
+  "res_norm",
+  "iso_score",
+  "iso_margin",
+  "res_z"
+ ],
+ "classes": [
+  "normal",
+  "stuck",
+  "replay",
+  "spoof",
+  "drift"
+ ],
+ "win": 60,
+ "stride": 30,
+ "kinds": [
+  "temp",
+  "temp",
+  "hum",
+  "hum"
+ ],
+ "params": {},
+ "n_train_windows": 69729,
+ "class_counts": [
+  60558,
+  2333,
+  2278,
+  2265,
+  2295
+ ],
+ "model_kb": 712.83984375,
+ "model_kb_lite": 164.197265625,
+ "device_trees": {
+  "temp": {
+   "nodes": 13,
+   "bytes": 117
+  },
+  "hum": {
+   "nodes": 9,
+   "bytes": 81
+  }
+ },
+ "train_fit_scores": {
+  "acc": 0.9232170259146123,
+  "macro_f1": 0.6366705971590043,
+  "per_class": [
+   0.960324003297662,
+   0.5246589716684156,
+   0.47915443335290664,
+   0.24017627616599338,
+   0.9790393013100437
+  ],
+  "det_recall": 0.5214262348707883,
+  "det_precision": 0.8938317757009345,
+  "false_alarm": 0.00937943789425014
+ }
+}
